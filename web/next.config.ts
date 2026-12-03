@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 /* Supabase projesinin host'u — connect/img/media izinleri için */
@@ -64,8 +65,16 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
 
+/* Proje kökü bu klasör (web/). Depo kökünde ilk commit'ten kalma eski
+   bir package-lock.json var; açıkça söylemezsek Next.js kökü depo kökü
+   sanıyor ("inferred your workspace root" uyarısı) ve Hostinger'da
+   derleme yanlış yerden modül çözmeye çalışıyor. */
+const KOK = path.join(__dirname);
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingRoot: KOK,
+  turbopack: { root: KOK },
 
   async headers() {
     return [
