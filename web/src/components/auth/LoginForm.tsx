@@ -62,7 +62,7 @@ export function LoginForm() {
           name="email"
           required
           autoComplete="email"
-          className="w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink outline-none transition-colors focus:border-accent"
+          className="w-full rounded border border-line-2 bg-bg px-4 py-3 text-base text-ink outline-none transition-colors focus:border-accent"
         />
       </label>
 
@@ -73,7 +73,7 @@ export function LoginForm() {
           name="password"
           required
           autoComplete="current-password"
-          className="w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink outline-none transition-colors focus:border-accent"
+          className="w-full rounded border border-line-2 bg-bg px-4 py-3 text-base text-ink outline-none transition-colors focus:border-accent"
         />
       </label>
 
@@ -95,7 +95,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.01] disabled:opacity-60"
+        className="w-full btn btn-primary disabled:opacity-60"
       >
         {loading && <Loader2 size={16} className="animate-spin" />}
         {loading ? t(S.giris.girisYapiliyor) : t(S.giris.girisYap)}

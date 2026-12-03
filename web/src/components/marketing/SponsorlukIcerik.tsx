@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight,
   FileText,
   Plane,
   Shirt,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { PageIntro } from "./PageIntro";
 import { ACHIEVEMENTS, TEAM, TAKIM_ISTATISTIK } from "@/lib/constants";
 import {
   useSponsorReasons,
@@ -93,87 +93,57 @@ export function SponsorlukIcerik() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line pt-[calc(7rem+env(safe-area-inset-top))]">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 100% 80% at 50% -10%, var(--hero-glow), transparent 62%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl px-5 py-12 text-center sm:px-8 sm:py-20">
-          <Reveal>
-            <div className="eyebrow mb-5">{t(S.sponsor.eyebrow)}</div>
-            <h1 className="display-tight text-balance text-[clamp(1.85rem,8.5vw,3rem)] text-ink sm:text-7xl">
-              {t(S.sponsor.baslik1)}
-              <br />
-              <span className="text-accent">{t(S.sponsor.baslik2)}</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-2">
-              {t(S.sponsor.lead)}
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-2.5">
-              <Link
-                href="/iletisim"
-                className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow)] transition-transform hover:scale-[1.03]"
-              >
-                {t(S.sponsor.gorusmeTalep)}
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-              <a
-                href={`mailto:${TEAM.email}?subject=${encodeURIComponent(
-                  t(S.sponsor.mailKonu)
-                )}`}
-                className="rounded-full border border-line-2 px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink-3"
-              >
-                {t(S.sponsor.dosyaIste)}
-              </a>
-            </div>
-          </Reveal>
-        </div>
+      {/* Açılış */}
+      <section className="mx-auto max-w-7xl px-4 pb-14 pt-[calc(7rem+env(safe-area-inset-top))] sm:px-8 sm:pb-20 sm:pt-[calc(8rem+env(safe-area-inset-top))]">
+        <PageIntro
+          title={`${t(S.sponsor.baslik1)} ${t(S.sponsor.baslik2)}`}
+          lead={t(S.sponsor.lead)}
+        >
+          <Link href="/iletisim" className="btn btn-primary">
+            {t(S.sponsor.gorusmeTalep)}
+          </Link>
+          <a
+            href={`mailto:${TEAM.email}?subject=${encodeURIComponent(
+              t(S.sponsor.mailKonu)
+            )}`}
+            className="btn btn-ghost"
+          >
+            {t(S.sponsor.dosyaIste)}
+          </a>
+        </PageIntro>
       </section>
 
       {/* Rakamlar */}
-      <section className="border-b border-line bg-bg-1">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-5">
+      <section className="bg-hull">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:grid-cols-5 sm:px-8">
           {reach.map((r, i) => (
             <div
               key={r.label}
-              className={`bg-bg-1 px-4 py-8 text-center sm:px-5 sm:py-10 ${
+              className={`flex flex-col-reverse justify-end border-hull-line py-6 sm:border-l sm:py-8 sm:pl-5 sm:first:border-l-0 sm:first:pl-0 ${
                 i === reach.length - 1 ? "col-span-2 sm:col-span-1" : ""
               }`}
             >
-              <div className="display tabular text-4xl text-accent sm:text-6xl">
+              <dt className="mt-1 text-sm text-hull-ink-2">{r.label}</dt>
+              <dd className="display tabular text-4xl text-hull-ink sm:text-5xl">
                 {r.num}
-              </div>
-              <div className="eyebrow mt-2 !text-[9px] !tracking-normal sm:!text-[9.5px] sm:!tracking-[0.14em]">
-                {r.label}
-              </div>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* Neden katkı */}
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-24">
         <SectionHeading
-          num="01"
           title={t(S.sponsor.nedenBaslik)}
           kicker={t(S.sponsor.nedenKicker)}
         />
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-5">
           {reasons.map((r, i) => (
             <Reveal key={r.t} delay={i * 70}>
-              <article className="h-full rounded-2xl border border-line bg-bg-1 p-7">
-                <span className="display tabular text-2xl text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-4 text-lg font-bold text-ink">{r.t}</h3>
-                <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-2">
+              <article className="h-full border-t border-line pt-5">
+                <h3 className="text-lg font-bold text-ink">{r.t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
                   {r.d}
                 </p>
               </article>
@@ -183,25 +153,22 @@ export function SponsorlukIcerik() {
       </section>
 
       {/* Görünürlük */}
-      <section className="border-t border-line bg-bg-1">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <section className="bg-bg-1">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-24">
           <SectionHeading
-            num="02"
             title={t(S.sponsor.gorunurlukBaslik)}
             kicker={t(S.sponsor.gorunurlukKicker)}
           />
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {gorunurluk.map(({ Icon, baslik, metin }, i) => (
               <Reveal key={baslik} delay={i * 70}>
-                <article className="flex h-full flex-col rounded-2xl border border-line bg-bg p-6">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                    <Icon size={19} />
-                  </span>
-                  <h3 className="mt-5 text-[15px] font-bold text-ink">
+                <article className="h-full border-t border-line pt-5">
+                  <h3 className="flex items-center gap-2.5 text-lg font-bold text-ink">
+                    <Icon size={19} className="shrink-0 text-accent" aria-hidden="true" />
                     {baslik}
                   </h3>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-ink-2">
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
                     {metin}
                   </p>
                 </article>
@@ -212,38 +179,27 @@ export function SponsorlukIcerik() {
         </div>
       </section>
 
-      {/* Başarı şeridi */}
-      <section className="border-t border-line bg-bg-1">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-          <div className="eyebrow mb-8 text-center">
-            {t(S.sponsor.basariSerit)}
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
+      {/* Birincilikler */}
+      <section className="bg-bg-1">
+        <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-8 sm:pb-24">
+          <h2 className="text-lg font-bold text-ink">{t(S.sponsor.basariSerit)}</h2>
+          <ul className="mt-6 grid gap-x-6 gap-y-6 md:grid-cols-3">
             {topAchievements.map((a) => (
-              <div
-                key={a.year + a.title[0]}
-                className="rounded-2xl border border-accent/30 bg-[linear-gradient(135deg,var(--accent-soft),transparent_65%)] p-7 text-center"
-              >
-                <div className="display text-5xl text-accent">
-                  {t(S.sponsor.birincilik)}
-                </div>
-                <div className="mt-3 text-[15px] font-bold text-ink">
+              <li key={a.year + a.title[0]} className="border-t-2 border-sun pt-4">
+                <div className="display tabular text-5xl text-ink">{a.year}</div>
+                <div className="mt-2 text-[17px] font-semibold text-ink">
                   {t(a.title)}
                 </div>
-                <div className="mt-1 text-[12.5px] text-ink-2">
-                  {t(a.detail)}
-                </div>
-                <div className="eyebrow mt-3 !text-[10px]">{a.year}</div>
-              </div>
+                <div className="mt-0.5 font-bold text-sun">{t(a.detail)}</div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* Destekçiler */}
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-24">
         <SectionHeading
-          num="03"
           title={t(S.sponsor.destekciBaslik)}
           kicker={t(S.sponsor.destekciKicker)}
         />
@@ -281,7 +237,7 @@ export function SponsorlukIcerik() {
                     ) : (
                       <span className="display text-xl text-ink-2">{s.name}</span>
                     )}
-                    <span className="eyebrow !text-[9.5px]">{s.role}</span>
+                    <span className="text-sm text-ink-3">{s.role}</span>
                   </div>
                 ))}
               </div>
@@ -291,41 +247,43 @@ export function SponsorlukIcerik() {
       </section>
 
       {/* İletişim */}
-      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-8">
         <Reveal>
-          <div className="mt-14 rounded-2xl border border-line bg-bg-1 p-9 text-center">
-            <h2 className="display-tight text-3xl text-ink sm:text-4xl">
+          <div className="grid gap-8 rounded-md bg-hull p-6 text-hull-ink sm:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+            <h2 className="display-tight text-5xl text-white sm:text-6xl">
               {t(S.sponsor.kapanisBaslik)}
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ink-2">
+            <p className="mt-4 max-w-[48ch] text-[16.5px] leading-relaxed text-hull-ink-2">
               {t(S.sponsor.kapanisMetin)}
             </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex flex-wrap gap-2.5">
               <a
                 href="/anatolia-aero-design-sponsorluk-dosyasi.pdf"
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
+                className="btn btn-primary"
               >
                 <FileText size={16} />
                 {t(S.sponsor.dosyaIndir)}
               </a>
               <a
                 href={`mailto:${TEAM.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-line-2 px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                className="btn btn-light break-all"
               >
                 {TEAM.email}
               </a>
             </div>
-            <div className="mt-8 grid gap-3 border-t border-line pt-7 sm:grid-cols-2">
+            </div>
+            <div className="grid content-start gap-5 border-t border-hull-line pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-1">
               {leads.map((l) => (
-                <div key={l.name} className="text-center">
-                  <div className="text-sm font-bold text-ink">{l.name}</div>
-                  <div className="text-[12.5px] text-ink-3">{l.role}</div>
+                <div key={l.name}>
+                  <div className="font-semibold text-white">{l.name}</div>
+                  <div className="text-sm text-hull-ink-2">{l.role}</div>
                   {l.email && (
                     <a
                       href={`mailto:${l.email}`}
-                      className="mt-1 block break-all text-[13px] text-accent hover:underline"
+                      className="mt-1 block break-all text-sm text-white underline-offset-4 hover:underline"
                     >
                       {l.email}
                     </a>

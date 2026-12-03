@@ -125,6 +125,10 @@ export const S = {
     ] as M,
     baslik1: ["Gökyüzünü", "We design"] as M,
     baslik2: ["tasarlıyoruz", "the sky"] as M,
+    lead: [
+      "Eskişehir Teknik Üniversitesi'nin insansız hava aracı takımıyız. 2011'den beri uçaklarımızı kendimiz tasarlıyor, üretiyor ve yarışmalarda uçuruyoruz.",
+      "We are the unmanned aerial vehicle team of Eskişehir Technical University. Since 2011 we have designed, built and flown our own aircraft in competition.",
+    ] as M,
     sponsorOl: ["Sponsorluk Bilgisi", "Sponsorship Information"] as M,
     takimaKatil: ["Takıma Katıl", "Join the Team"] as M,
     filoyuKesfet: ["Filo Hakkında", "About the Fleet"] as M,

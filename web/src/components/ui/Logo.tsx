@@ -13,7 +13,7 @@ export function Logo({
     <span className={`flex items-center gap-2.5 ${className}`}>
       {/* Logo beyaz zeminli — karanlık modda kasıtlı bir rozet gibi durur */}
       <span
-        className="flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-black/5"
+        className="flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-black/5"
         style={{ width: size, height: size }}
       >
         <Image
@@ -27,8 +27,8 @@ export function Logo({
         />
       </span>
       {withText && (
-        <span className="display text-[17px] leading-none text-ink">
-          Anatolia<span className="text-accent">.</span>
+        <span className="display whitespace-nowrap text-[19px] leading-none text-ink">
+          Anatolia Aero Design
         </span>
       )}
     </span>
