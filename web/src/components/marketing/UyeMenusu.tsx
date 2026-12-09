@@ -102,14 +102,14 @@ export function UyeMenusu({ mobil = false }: { mobil?: boolean }) {
     return mobil ? (
       <Link
         href="/giris"
-        className="mt-2 rounded-lg bg-accent px-3 py-3 text-center text-base font-semibold text-white"
+        className="btn btn-primary mt-2 px-3 py-3 text-center text-base font-semibold text-white"
       >
         {t(S.nav.giris)}
       </Link>
     ) : (
       <Link
         href="/giris"
-        className="hidden rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90 sm:inline-block"
+        className="hidden min-h-11 items-center px-2 text-sm font-medium text-ink-2 transition-colors hover:text-ink sm:inline-flex"
       >
         {t(S.nav.giris)}
       </Link>
@@ -154,7 +154,7 @@ export function UyeMenusu({ mobil = false }: { mobil?: boolean }) {
         onClick={() => setAcik((v) => !v)}
         aria-expanded={acik}
         aria-haspopup="menu"
-        className="flex items-center gap-2 rounded-full border border-line bg-bg-1 py-1.5 pl-3.5 pr-2.5 text-sm transition-colors hover:border-ink-3"
+        className="flex min-h-11 items-center gap-2 border border-line bg-bg-1 pl-3.5 pr-2.5 text-sm transition-colors hover:border-ink-3"
       >
         <span className="size-1.5 rounded-full bg-ok" />
         <span className="text-ink-3">{t(S.nav.hosgeldin)}</span>
@@ -170,7 +170,7 @@ export function UyeMenusu({ mobil = false }: { mobil?: boolean }) {
       {acik && (
         <div
           role="menu"
-          className="absolute right-0 top-[calc(100%+8px)] w-56 overflow-hidden rounded-xl border border-line bg-bg shadow-[var(--shadow)]"
+          className="absolute right-0 top-[calc(100%+8px)] w-56 overflow-hidden border border-line-2 bg-bg-1"
         >
           <Link
             href="/panel"

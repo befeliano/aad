@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T18:56:30.358396+00:00",
+  "title": "Design System: Anatolia Aero Design",
+  "extensions": {
+    "colorMeta": {
+      "signal-red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "tonalRamp": [
+          "#f0323f",
+          "#d11a25",
+          "#b0161f",
+          "#8f121a"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "tonalRamp": [
+          "#ffffff",
+          "#f3f4f5",
+          "#e9ebed",
+          "#dde0e3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#111315",
+          "#4a4f55",
+          "#62676e"
+        ]
+      },
+      "anthracite-band": {
+        "role": "neutral",
+        "displayName": "Anthracite",
+        "tonalRamp": [
+          "#0d0f11",
+          "#15181b",
+          "#1d2024",
+          "#262a2f"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-h1": {
+        "displayName": "Display H1",
+        "purpose": "Hero and sub-page intro headline only."
+      },
+      "display-h2": {
+        "displayName": "Section H2",
+        "purpose": "First element of every section, under the red rule."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Measured values only: years, counts, dimensions, status, e-mail."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ring",
+        "value": "0 0 0 1px var(--line)",
+        "purpose": "Legacy shadow vars resolve to a 1px ring; no soft shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "enter",
+        "value": "opacity + translateY, staggered by --i, once on load",
+        "purpose": "Hero entrance only."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button arrow nudge, photo crossfade settle."
+      },
+      {
+        "name": "pinned-chapters",
+        "value": "sticky stage, 2 screens, step change on scroll",
+        "purpose": "The page's single moment (process section)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per screen.",
+      "html": "<a class=\"ds-btn ds-btn-primary\">Sponsorluk dosyasını indir →</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:2px;border:1px solid transparent;font:600 15px 'Public Sans',system-ui,sans-serif}.ds-btn-primary{background:#d11a25;color:#fff}.ds-btn-primary:hover{background:#b0161f}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline companion to the primary.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\">Filoyu incele</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:2px;font:600 15px 'Public Sans',system-ui,sans-serif}.ds-btn-secondary{border:1px solid #c3c8cd;color:#111315;background:transparent}.ds-btn-secondary:hover{border-color:#111315}"
+    },
+    {
+      "name": "Spec Row",
+      "kind": "custom",
+      "description": "Label and mono value on one hairline row.",
+      "html": "<dl class=\"ds-spec\"><div><dt>Kanat açıklığı</dt><dd>2.400 mm</dd></div><div><dt>Durum</dt><dd>Aktif</dd></div></dl>",
+      "css": ".ds-spec{border-top:1px solid #c3c8cd;margin:0}.ds-spec div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:10px 0;border-bottom:1px solid #dcdfe2}.ds-spec dt{font:14px 'Public Sans',sans-serif;color:#62676e}.ds-spec dd{margin:0;font:13.5px 'Chivo Mono',monospace;color:#111315}"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "description": "Red 32x2 rule, then the H2.",
+      "html": "<div class=\"ds-head\"><span></span><h2>Yarışma sicili</h2></div>",
+      "css": ".ds-head span{display:block;width:32px;height:2px;background:#d11a25;margin-bottom:20px}.ds-head h2{margin:0;font:600 2.75rem/1.08 'Barlow Semi Condensed',sans-serif;letter-spacing:-0.01em;color:#111315}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Dossier",
+    "overview": "A defence or engineering firm's corporate site: light grey ground, white surfaces, anthracite bands, red only as a signal. The page speaks through the team's own photographs and measured data set in mono.",
+    "keyCharacteristics": [
+      "Light theme default, anthracite tone bands",
+      "Red as signal only",
+      "Mono for measured values",
+      "6/6 splits on a 1280 container",
+      "One pinned-chapters moment"
+    ],
+    "rules": [
+      {
+        "name": "Red is a signal, not a ground",
+        "body": "Red fill only on the primary button; elsewhere a rule or text.",
+        "section": "colors"
+      },
+      {
+        "name": "Grounds part sections",
+        "body": "No rules between sections; ground changes separate them.",
+        "section": "colors"
+      },
+      {
+        "name": "Mono is for data",
+        "body": "Chivo Mono only for measured values.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Use the team's own photographs",
+      "Set specs in Chivo Mono with Public Sans labels",
+      "Keep the flag in the header and the Atatürk band"
+    ],
+    "donts": [
+      "No glassmorphism, purple gradients, Inter, three-card grids, emoji icons, glow or blobs",
+      "No eyebrow above a heading",
+      "No soft shadows or rounded cards"
+    ]
+  }
+}

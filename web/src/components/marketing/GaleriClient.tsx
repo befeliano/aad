@@ -149,7 +149,7 @@ export function GaleriClient({
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="aspect-[4/3] animate-pulse rounded-2xl bg-bg-2"
+            className="aspect-[4/3] animate-pulse bg-bg-2"
           />
         ))}
       </div>
@@ -158,7 +158,7 @@ export function GaleriClient({
 
   if (all.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-2 bg-bg-1 px-6 py-20 text-center">
+      <div className="flex flex-col items-start border-y border-line py-16">
         <ImageIcon size={30} className="text-ink-3" />
         <p className="mt-4 text-base font-bold text-ink">
           {t(S.galeri.bosBaslik)}
@@ -170,7 +170,7 @@ export function GaleriClient({
           href={TEAM.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
+          className="btn btn-secondary mt-6"
         >
           {t(S.galeri.instagram)}
           <ExternalLink size={15} />
@@ -182,7 +182,7 @@ export function GaleriClient({
   return (
     <>
       {yillar.length > 0 && (
-        <div className="mb-8 flex flex-wrap gap-2" role="tablist">
+        <div className="mb-8 flex flex-wrap gap-x-1 border-b border-line" role="tablist">
           {[
             { k: "", l: t(S.galeri.tumu) },
             ...yillar.map((y) => ({ k: y, l: y })),
@@ -194,10 +194,10 @@ export function GaleriClient({
               role="tab"
               aria-selected={yil === s.k}
               onClick={() => setYil(s.k)}
-              className={`tabular rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-colors ${
+              className={`data -mb-px flex min-h-11 items-center border-b-2 px-3 text-[14px] transition-colors ${
                 yil === s.k
-                  ? "border-accent bg-accent text-white"
-                  : "border-line-2 text-ink-2 hover:border-ink-3 hover:text-ink"
+                  ? "border-accent text-ink"
+                  : "border-transparent text-ink-3 hover:text-ink"
               }`}
             >
               {s.l}
@@ -205,13 +205,13 @@ export function GaleriClient({
           ))}
         </div>
       )}
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+      <div className="columns-1 gap-3 sm:columns-2 lg:columns-3 [&>*]:mb-3">
         {gorunen.map((it) => (
           <button
             key={it.id}
             type="button"
             onClick={() => setLightbox(it)}
-            className="group block w-full overflow-hidden rounded-2xl border border-line bg-bg-2 text-left"
+            className="photo group block w-full text-left"
           >
             {it.kind === "video" ? (
               <video
@@ -226,7 +226,7 @@ export function GaleriClient({
                 src={it.url}
                 alt={it.title}
                 loading="lazy"
-                className="w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full"
               />
             )}
           </button>
@@ -241,7 +241,7 @@ export function GaleriClient({
           <button
             type="button"
             onClick={() => setLightbox(null)}
-            className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] flex size-11 items-center justify-center border border-white/30 text-white transition-colors hover:border-white"
             aria-label={t(S.galeri.kapat)}
           >
             <X size={20} />
@@ -251,7 +251,7 @@ export function GaleriClient({
               src={lightbox.url}
               controls
               autoPlay
-              className="max-h-[88vh] max-w-full rounded-xl"
+              className="max-h-[88vh] max-w-full"
               onClick={(e) => e.stopPropagation()}
             />
           ) : (
@@ -259,7 +259,7 @@ export function GaleriClient({
             <img
               src={lightbox.url}
               alt={lightbox.title}
-              className="max-h-[88vh] max-w-full rounded-xl object-contain"
+              className="max-h-[88vh] max-w-full object-contain"
               onClick={(e) => e.stopPropagation()}
             />
           )}

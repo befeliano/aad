@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
@@ -10,41 +11,63 @@ import { LangToggle } from "@/components/ui/LangToggle";
 import { S, useT } from "@/lib/i18n";
 import { UyeMenusu } from "./UyeMenusu";
 
+/* Sponsorluk sağdaki birincil düğmede; menüde tekrar edilmiyor */
 const NAV = [
   { href: "/filo", k: S.nav.filo },
   { href: "/#basarilar", k: S.nav.basarilar },
   { href: "/#departmanlar", k: S.nav.ekip },
   { href: "/galeri", k: S.nav.galeri },
-  { href: "/sponsorluk", k: S.nav.sponsorluk },
   { href: "/katil", k: S.nav.katil },
   { href: "/iletisim", k: S.nav.iletisim },
 ];
 
+/**
+ * Düz header: cam/blur yok. Kaydırınca opak zemin ve alt çizgi.
+ * Aktif sayfa kırmızı alt çizgiyle işaretlenir.
+ */
 export function SiteHeader() {
   const t = useT();
+  const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const isActive = (href: string) =>
+    !href.includes("#") && (path === href || path.startsWith(`${href}/`));
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-500 ${
-        scrolled
-          ? "border-b border-line bg-bg/75 backdrop-blur-xl"
-          : "border-b border-transparent"
+      className={`nav fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-200 ${
+        scrolled || open
+          ? "border-b border-line bg-bg"
+          : "border-b border-transparent bg-bg"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link 
-          href="/" 
+      <a
+        href="#icerik"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:bg-ink focus:px-4 focus:py-3 focus:text-bg"
+      >
+        İçeriğe geç
+      </a>
+      <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
+        <Link
+          href="/"
           aria-label={t(S.giris.anaSayfaEtiket)}
           onClick={() => {
+            setOpen(false);
             if (window.location.pathname === "/") {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
@@ -53,52 +76,72 @@ export function SiteHeader() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 lg:flex">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-bg-2 hover:text-ink"
-            >
-              {t(n.k)}
-            </Link>
-          ))}
+        <nav aria-label={t(S.nav.menu)} className="hidden items-center xl:flex">
+          {NAV.map((n) => {
+            const on = isActive(n.href);
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-current={on ? "page" : undefined}
+                className={`relative flex min-h-11 items-center px-3 text-[14.5px] font-medium transition-colors ${
+                  on ? "text-ink" : "text-ink-2 hover:text-ink"
+                }`}
+              >
+                {t(n.k)}
+                {on && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-1.5 h-[2px] bg-accent"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <TurkishFlag
-            className="hidden h-4 w-6 shrink-0 rounded-[2px] ring-1 ring-black/10 sm:block"
-            title="Türkiye"
-          />
+        <div className="flex items-center gap-1">
+          <TurkishFlag className="mr-2 hidden h-4 w-6 shrink-0 sm:block" title="Türkiye" />
           <LangToggle className="hidden sm:flex" />
-          <ThemeToggle />
+          <ThemeToggle className="hidden sm:flex" />
           <UyeMenusu />
+          <Link href="/sponsorluk" className="btn btn-primary btn-sm ml-2 hidden md:inline-flex">
+            {t(S.ana.sponsorOlun)}
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex size-9 items-center justify-center rounded-full border border-line text-ink lg:hidden"
+            className="flex size-11 items-center justify-center text-ink xl:hidden"
             aria-label={t(S.nav.menu)}
             aria-expanded={open}
+            aria-controls="mobil-menu"
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="max-h-[min(70dvh,calc(100dvh-4rem-env(safe-area-inset-top)))] overflow-y-auto border-t border-line bg-bg/95 backdrop-blur-xl lg:hidden">
-          <nav className="flex flex-col gap-1 px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            {NAV.map((n) => (
+        <div
+          id="mobil-menu"
+          className="h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top))] overflow-y-auto border-t border-line bg-bg xl:hidden"
+        >
+          <nav className="wrap flex flex-col pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            {[...NAV, { href: "/sponsorluk", k: S.nav.sponsorluk }].map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-base font-medium text-ink-2 hover:bg-bg-2 hover:text-ink"
+                className="flex min-h-14 items-center border-b border-line text-[20px] font-semibold text-ink"
               >
                 {t(n.k)}
               </Link>
             ))}
-            <LangToggle className="mt-3 self-start sm:hidden" />
+            <div className="mt-6 flex items-center gap-4">
+              <TurkishFlag className="h-4 w-6 shrink-0" title="Türkiye" />
+              <LangToggle />
+              <ThemeToggle />
+            </div>
             <UyeMenusu mobil />
           </nav>
         </div>

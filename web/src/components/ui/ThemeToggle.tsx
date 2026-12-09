@@ -56,7 +56,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={theme === "dark" ? "Aydınlık moda geç" : "Karanlık moda geç"}
       title={theme === "dark" ? "Aydınlık mod" : "Karanlık mod"}
-      className={`flex size-9 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-line-2 hover:text-ink ${className}`}
+      className={`flex size-11 items-center justify-center text-ink-2 transition-colors hover:text-ink ${className}`}
     >
       {theme === "dark" ? (
         <Sun size={17} />

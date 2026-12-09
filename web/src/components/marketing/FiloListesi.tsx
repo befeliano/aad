@@ -1,15 +1,14 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useFleet } from "@/lib/content";
 import { S, useT } from "@/lib/i18n";
 import { AircraftSprite } from "./AircraftSprite";
-import { Reveal } from "@/components/ui/Reveal";
 
 /**
- * /filo sayfasının gövdesi.
- *
- * Görsel yolları sunucuda okunup prop olarak geliyor; bileşenin kendisi
- * dile bağlı olduğu için istemcide çalışıyor.
+ * /filo sayfasının gövdesi: solda yapışkan uçak dizini, sağda her uçak
+ * için görsel ve mono teknik künye. Görsel yolları sunucuda okunup
+ * prop olarak geliyor.
  */
 export function FiloListesi({
   images,
@@ -18,131 +17,128 @@ export function FiloListesi({
 }) {
   const t = useT();
   const fleet = useFleet();
+  const [current, setCurrent] = useState(fleet[0]?.slug);
+
+  /* Dizinde görünür uçağı işaretle */
+  useEffect(() => {
+    const els = fleet
+      .map((ac) => document.getElementById(ac.slug))
+      .filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter((e) => e.isIntersecting);
+        if (vis.length) setCurrent(vis[0].target.id);
+      },
+      { rootMargin: "-30% 0px -60% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [fleet]);
 
   return (
-    <>
-      <div className="space-y-8">
-        {fleet.map((ac, i) => {
+    <div className="wrap grid gap-10 border-t border-line pb-32 lg:grid-cols-12 lg:gap-6">
+      {/* Dizin */}
+      <nav
+        aria-label={t(S.filo.baslik)}
+        className="hidden lg:col-span-3 lg:block"
+      >
+        <ol className="sticky top-[calc(var(--header-h)+32px)] pt-10">
+          {fleet.map((ac) => {
+            const on = ac.slug === current;
+            return (
+              <li key={ac.slug}>
+                <a
+                  href={`#${ac.slug}`}
+                  aria-current={on ? "true" : undefined}
+                  className={`flex min-h-9 items-center gap-3 text-[14.5px] transition-colors ${
+                    on ? "font-semibold text-ink" : "text-ink-3 hover:text-ink"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-[2px] w-4 ${on ? "bg-accent" : "bg-line-2"}`}
+                  />
+                  {ac.name}
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
+      <div className="lg:col-span-9">
+        {fleet.map((ac) => {
           const img = images[ac.slug] ?? null;
           const alt = `${ac.name} ${t(S.filo.ihaAlt)}`;
           const specs = (ac.specs ?? []).filter((spec) => spec.value.trim());
-          const features = (ac.features ?? []).filter(
-            (feature) => feature.t.trim() && feature.d.trim()
-          );
+          const cutout = img?.endsWith(".png");
+
           return (
-            <Reveal key={ac.name} delay={Math.min(i, 3) * 70}>
-              <article
-                className="overflow-hidden rounded-2xl border border-line bg-bg-1 transition-colors hover:border-line-2"
-              >
-                {/* ÜST BÖLÜM */}
-                <div className="grid gap-0 lg:grid-cols-[minmax(0,52%)_minmax(0,48%)]">
-                  {/* Görsel */}
-                  <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-2 lg:border-b-0 lg:border-r">
-                    {img ? (
-                      // next/image bu dosyayı genişliğe göre önbelleğe alıyordu;
-                      // Foton ana sayfadaki güncel kareden farklı görünüyordu.
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        key={img}
-                        src={img}
-                        alt={alt}
-                        decoding="async"
-                        className="absolute inset-0 size-full object-cover"
-                      />
-                    ) : ac.sprite ? (
-                      <AircraftSprite
-                        box={ac.sprite}
-                        alt={alt}
-                        className="size-full"
-                      />
-                    ) : (
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          background:
-                            "radial-gradient(circle at 62% 32%, var(--accent-soft), transparent 62%)",
-                        }}
-                      />
-                    )}
-                    {ac.codename && (
-                      <span
-                        className={`eyebrow absolute left-4 top-3.5 !text-[10px] ${
-                          img || ac.sprite
-                            ? "rounded-full bg-black/55 px-2.5 py-1 !text-white backdrop-blur-sm"
-                            : ""
-                        }`}
-                      >
-                        {ac.codename}
-                      </span>
-                    )}
-                  </div>
+            <article
+              key={ac.slug}
+              id={ac.slug}
+              aria-labelledby={`${ac.slug}-h`}
+              className="scroll-mt-[calc(var(--header-h)+16px)] grid gap-x-6 gap-y-6 border-b border-line py-12 sm:py-16 md:grid-cols-9"
+            >
+              {/* Ad sol üstte, görsel altında, künye sağda */}
+              <header className="md:col-span-9">
+                <h2 id={`${ac.slug}-h`} className="h2 text-ink">
+                  {ac.name}
+                </h2>
+                <p className="data mt-2 text-[13px] text-ink-3">
+                  {ac.role}
+                  {ac.codename && ac.codename !== ac.role && (
+                    <span className="text-accent"> · {ac.codename}</span>
+                  )}
+                </p>
+              </header>
 
-                  {/* Künye */}
-                  <div className="p-6 sm:p-8">
-                    {ac.role && <div className="eyebrow">{ac.role}</div>}
-                    <h2 className="display-tight mt-2 text-3xl text-ink sm:text-4xl">
-                      {ac.name}
-                    </h2>
-                    {ac.desc && (
-                      <p className="mt-4 text-sm leading-relaxed text-ink-2">
-                        {ac.desc}
-                      </p>
-                    )}
-                    {specs.length > 0 && (
-                      <div className="mt-5">
-                        <table className="w-full border-collapse text-left text-[12.5px]">
-                          <thead>
-                            <tr className="border-b border-line text-ink-3">
-                              <th scope="col" className="py-1.5 pr-4 font-semibold">
-                                {t(S.filo.specOzellik)}
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {specs.map((spec) => (
-                              <tr
-                                key={spec.label}
-                                className="border-b border-line/60 last:border-0"
-                              >
-                                <th
-                                  scope="row"
-                                  className="py-1.5 pr-4 font-medium text-ink-2"
-                                >
-                                  {spec.label}
-                                </th>
-                                <td className="py-1.5 text-ink">{spec.value}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
-                  </div>
+              <div className="md:col-span-5">
+                <div className="relative aspect-[3/2] overflow-hidden bg-bg-2">
+                  {img ? (
+                    // next/image bu dosyayı genişliğe göre önbelleğe alıyordu;
+                    // Foton ana sayfadaki güncel kareden farklı görünüyordu.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={img}
+                      src={img}
+                      alt={alt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`absolute inset-0 size-full ${
+                        cutout ? "object-contain p-4" : "object-cover"
+                      }`}
+                    />
+                  ) : ac.sprite ? (
+                    <AircraftSprite box={ac.sprite} alt={alt} className="size-full" />
+                  ) : null}
                 </div>
+              </div>
 
-                {/* Alt bölüm: hava aracına özgü bilgiler */}
-                {features.length > 0 && (
-                  <div className="border-t border-line bg-bg-2/30 p-6 sm:p-8">
-                    <ul className="flex flex-wrap items-start justify-center gap-x-10 gap-y-6 text-center">
-                      {features.map((feature) => (
-                        <li key={feature.t}>
-                          <span className="text-[13.5px] font-bold text-ink">
-                            {feature.t}
-                          </span>
-                          <span className="mt-1 block text-[12.5px] leading-relaxed text-ink-3">
-                            {feature.d}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <div className="md:col-span-4">
+                {ac.desc && (
+                  <p className="text-[15.5px] leading-relaxed text-ink-2">{ac.desc}</p>
                 )}
-              </article>
-            </Reveal>
+                {specs.length > 0 && (
+                  <dl className={`border-t border-line-2 ${ac.desc ? "mt-6" : ""}`}>
+                    {specs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-line py-2.5"
+                      >
+                        <dt className="text-[14px] text-ink-3">{spec.label}</dt>
+                        <dd className="data text-right text-[13.5px] text-ink">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            </article>
           );
         })}
       </div>
-
-    </>
+    </div>
   );
 }

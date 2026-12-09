@@ -1,7 +1,11 @@
 import Image from "next/image";
 
+/**
+ * Logo + yazı logosu. Logo beyaz zeminli bir PNG; koyu zeminde
+ * kare beyaz plaka içinde durur.
+ */
 export function Logo({
-  size = 30,
+  size = 32,
   withText = true,
   className = "",
 }: {
@@ -10,15 +14,14 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
-      {/* Logo beyaz zeminli — karanlık modda kasıtlı bir rozet gibi durur */}
+    <span className={`flex items-center gap-3 ${className}`}>
       <span
-        className="flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-black/5"
+        className="flex shrink-0 items-center justify-center bg-white"
         style={{ width: size, height: size }}
       >
         <Image
           src="/logo.png"
-          alt="Anatolia Aero Design logosu"
+          alt=""
           width={size}
           height={size}
           priority
@@ -27,8 +30,10 @@ export function Logo({
         />
       </span>
       {withText && (
-        <span className="display text-[17px] leading-none text-ink">
-          Anatolia<span className="text-accent">.</span>
+        <span className="leading-none whitespace-nowrap">
+          <span className="font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[0.01em] text-ink">
+            Anatolia Aero Design
+          </span>
         </span>
       )}
     </span>

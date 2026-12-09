@@ -56,29 +56,29 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-7 space-y-4">
       <label className="block">
-        <span className="eyebrow mb-2 block">{t(S.giris.eposta)}</span>
+        <span className="mb-2 block text-[14px] font-medium text-ink-2">{t(S.giris.eposta)}</span>
         <input
           type="email"
           name="email"
           required
           autoComplete="email"
-          className="w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink outline-none transition-colors focus:border-accent"
+          className="field"
         />
       </label>
 
       <label className="block">
-        <span className="eyebrow mb-2 block">{t(S.giris.parola)}</span>
+        <span className="mb-2 block text-[14px] font-medium text-ink-2">{t(S.giris.parola)}</span>
         <input
           type="password"
           name="password"
           required
           autoComplete="current-password"
-          className="w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink outline-none transition-colors focus:border-accent"
+          className="field"
         />
       </label>
 
       {configError && !error && (
-        <p className="rounded-lg border border-warn/30 bg-warn/10 px-3 py-2.5 text-sm text-warn">
+        <p className="border border-warn/30 bg-warn/10 px-3 py-2.5 text-sm text-warn">
           Sunucu yapılandırması eksik: Supabase ortam değişkenleri tanımlı
           değil. Vercel → Project Settings → Environment Variables bölümünden
           NEXT_PUBLIC_SUPABASE_URL ve NEXT_PUBLIC_SUPABASE_ANON_KEY ekleyip
@@ -87,7 +87,7 @@ export function LoginForm() {
       )}
 
       {error && (
-        <p className="rounded-lg border border-bad/30 bg-bad/10 px-3 py-2.5 text-sm text-bad">
+        <p className="border border-bad/30 bg-bad/10 px-3 py-2.5 text-sm text-bad">
           {error}
         </p>
       )}
@@ -95,7 +95,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.01] disabled:opacity-60"
+        className="btn btn-primary w-full disabled:opacity-60"
       >
         {loading && <Loader2 size={16} className="animate-spin" />}
         {loading ? t(S.giris.girisYapiliyor) : t(S.giris.girisYap)}

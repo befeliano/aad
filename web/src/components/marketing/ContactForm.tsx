@@ -80,7 +80,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-line bg-bg-1 p-5 sm:p-9"
+      className="border border-line bg-bg-1 p-5 sm:p-9"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={t(S.form.adSoyad)} name="name" required />
@@ -91,13 +91,13 @@ export function ContactForm() {
       </div>
       <div className="mt-5">
         <label className="block">
-          <span className="eyebrow mb-2 block">{t(S.form.mesaj)}</span>
+          <span className="mb-2 block text-[14px] font-medium text-ink-2">{t(S.form.mesaj)}</span>
           <textarea
             name="message"
             rows={5}
             required
             maxLength={5000}
-            className="w-full resize-y rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink-3 focus:border-accent"
+            className="field resize-y"
             placeholder={t(S.form.placeholder)}
           />
         </label>
@@ -106,7 +106,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={gonderiliyor}
-        className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] disabled:opacity-60"
+        className="btn btn-primary mt-7 disabled:opacity-60"
       >
         {gonderiliyor ? (
           <Loader2 size={16} className="animate-spin" />
@@ -146,13 +146,13 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="eyebrow mb-2 block">{label}</span>
+      <span className="mb-2 block text-[14px] font-medium text-ink-2">{label}</span>
       <input
         type={type}
         name={name}
         required={required}
         maxLength={200}
-        className="w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink-3 focus:border-accent"
+        className="field"
       />
     </label>
   );

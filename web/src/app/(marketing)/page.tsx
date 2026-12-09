@@ -1,22 +1,23 @@
-import { HeroScroll } from "@/components/marketing/HeroScroll";
-import { heroMedia } from "@/lib/public-assets";
+import { Hero } from "@/components/marketing/Hero";
+import { KunyeSection } from "@/components/marketing/KunyeSection";
 import { FleetSection } from "@/components/marketing/FleetSection";
+import { MissionSection } from "@/components/marketing/MissionSection";
 import { AchievementsSection } from "@/components/marketing/AchievementsSection";
-import { DepartmentsSection } from "@/components/marketing/DepartmentsSection";
 import { ProcessSection } from "@/components/marketing/ProcessSection";
-import { SponsorCTA } from "@/components/marketing/SponsorCTA";
-import { ScrollParallax } from "@/components/marketing/ScrollParallax";
+import { DepartmentsSection } from "@/components/marketing/DepartmentsSection";
 import { AtaturkBand } from "@/components/marketing/AtaturkBand";
+import { SponsorCTA } from "@/components/marketing/SponsorCTA";
 
 export default function HomePage() {
   return (
     <>
-      <HeroScroll media={heroMedia()} />
-      <ScrollParallax />
+      <Hero />
+      <KunyeSection />
       <FleetSection />
+      <MissionSection />
       <AchievementsSection />
-      <DepartmentsSection />
       <ProcessSection />
+      <DepartmentsSection />
       <AtaturkBand />
       <SponsorCTA />
     </>
