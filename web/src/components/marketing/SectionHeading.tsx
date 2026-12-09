@@ -1,29 +1,27 @@
-/**
- * Bölüm başlığı: üstte kalın lacivert çizgi, solda dar ve büyük başlık,
- * sağda bölümün ne anlattığını söyleyen tek cümle.
- */
+import { Reveal } from "@/components/ui/Reveal";
+
 export function SectionHeading({
+  num,
   title,
   kicker,
-  id,
 }: {
+  num: string;
   title: string;
   kicker?: string;
-  id?: string;
 }) {
   return (
-    <div className="grid gap-4 border-t-2 border-ink pt-5 sm:pt-6 lg:grid-cols-12 lg:gap-8">
-      <h2
-        id={id}
-        className="display-tight text-[clamp(3rem,11vw,6.5rem)] text-ink lg:col-span-7"
-      >
-        {title}
-      </h2>
-      {kicker && (
-        <p className="max-w-[40ch] text-lg leading-snug text-ink-2 lg:col-span-5 lg:pt-3">
-          {kicker}
-        </p>
-      )}
-    </div>
+    <Reveal>
+      <div className="flex items-end justify-between gap-3 border-b border-line pb-6 sm:gap-6">
+        <div className="min-w-0">
+          {kicker && <div className="eyebrow mb-3">{kicker}</div>}
+          <h2 className="display-tight text-[clamp(2rem,9vw,2.5rem)] leading-tight text-ink sm:text-6xl">
+            {title}
+          </h2>
+        </div>
+        <span className="display tabular shrink-0 text-2xl text-accent sm:text-5xl">
+          {num}
+        </span>
+      </div>
+    </Reveal>
   );
 }

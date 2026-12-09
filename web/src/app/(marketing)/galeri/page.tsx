@@ -14,7 +14,14 @@ export default function GaleriPage() {
 
   return (
     <section className="relative pt-[calc(7rem+env(safe-area-inset-top))]">
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8">
+      <div
+        className="absolute inset-x-0 top-0 h-72"
+        style={{
+          background:
+            "radial-gradient(ellipse 100% 100% at 50% -20%, var(--hero-glow), transparent 62%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <GaleriBaslik />
 
         <div className="mt-14">

@@ -149,7 +149,7 @@ export function GaleriClient({
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="aspect-[4/3] animate-pulse rounded-md bg-bg-2"
+            className="aspect-[4/3] animate-pulse rounded-2xl bg-bg-2"
           />
         ))}
       </div>
@@ -158,7 +158,7 @@ export function GaleriClient({
 
   if (all.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-line-2 bg-bg-1 px-6 py-20 text-center">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-2 bg-bg-1 px-6 py-20 text-center">
         <ImageIcon size={30} className="text-ink-3" />
         <p className="mt-4 text-base font-bold text-ink">
           {t(S.galeri.bosBaslik)}
@@ -170,7 +170,7 @@ export function GaleriClient({
           href={TEAM.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 btn btn-primary"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
         >
           {t(S.galeri.instagram)}
           <ExternalLink size={15} />
@@ -194,9 +194,9 @@ export function GaleriClient({
               role="tab"
               aria-selected={yil === s.k}
               onClick={() => setYil(s.k)}
-              className={`tabular min-h-10 rounded border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`tabular rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-colors ${
                 yil === s.k
-                  ? "border-ink bg-ink text-bg"
+                  ? "border-accent bg-accent text-white"
                   : "border-line-2 text-ink-2 hover:border-ink-3 hover:text-ink"
               }`}
             >
@@ -211,7 +211,7 @@ export function GaleriClient({
             key={it.id}
             type="button"
             onClick={() => setLightbox(it)}
-            className="group block w-full overflow-hidden rounded-md border border-line bg-bg-2 text-left"
+            className="group block w-full overflow-hidden rounded-2xl border border-line bg-bg-2 text-left"
           >
             {it.kind === "video" ? (
               <video

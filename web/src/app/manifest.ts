@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Eskişehir Teknik Üniversitesi İHA Takımı",
     start_url: "/",
     display: "standalone",
-    background_color: "#f6f8fa",
-    theme_color: "#14213d",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
       {
         src: "/icons/icon-192.png?v=2",

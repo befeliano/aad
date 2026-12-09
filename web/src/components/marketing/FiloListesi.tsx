@@ -32,7 +32,7 @@ export function FiloListesi({
           return (
             <Reveal key={ac.name} delay={Math.min(i, 3) * 70}>
               <article
-                className="overflow-hidden rounded-md border border-line bg-bg-1"
+                className="overflow-hidden rounded-2xl border border-line bg-bg-1 transition-colors hover:border-line-2"
               >
                 {/* ÜST BÖLÜM */}
                 <div className="grid gap-0 lg:grid-cols-[minmax(0,52%)_minmax(0,48%)]">
@@ -68,7 +68,7 @@ export function FiloListesi({
                       <span
                         className={`eyebrow absolute left-4 top-3.5 !text-[10px] ${
                           img || ac.sprite
-                            ? "rounded bg-black/60 px-2 py-1 !text-white"
+                            ? "rounded-full bg-black/55 px-2.5 py-1 !text-white backdrop-blur-sm"
                             : ""
                         }`}
                       >
@@ -79,20 +79,18 @@ export function FiloListesi({
 
                   {/* Künye */}
                   <div className="p-6 sm:p-8">
-                    <h2 className="display-tight text-5xl text-ink sm:text-6xl">
+                    {ac.role && <div className="eyebrow">{ac.role}</div>}
+                    <h2 className="display-tight mt-2 text-3xl text-ink sm:text-4xl">
                       {ac.name}
                     </h2>
-                    {ac.role && (
-                      <p className="mt-2 font-semibold text-ink">{ac.role}</p>
-                    )}
                     {ac.desc && (
-                      <p className="mt-3 text-[15.5px] leading-relaxed text-ink-2">
+                      <p className="mt-4 text-sm leading-relaxed text-ink-2">
                         {ac.desc}
                       </p>
                     )}
                     {specs.length > 0 && (
                       <div className="mt-5">
-                        <table className="w-full border-collapse text-left text-sm tabular">
+                        <table className="w-full border-collapse text-left text-[12.5px]">
                           <thead>
                             <tr className="border-b border-line text-ink-3">
                               <th scope="col" className="py-1.5 pr-4 font-semibold">
@@ -124,14 +122,14 @@ export function FiloListesi({
 
                 {/* Alt bölüm: hava aracına özgü bilgiler */}
                 {features.length > 0 && (
-                  <div className="border-t border-line p-6 sm:p-8">
-                    <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="border-t border-line bg-bg-2/30 p-6 sm:p-8">
+                    <ul className="flex flex-wrap items-start justify-center gap-x-10 gap-y-6 text-center">
                       {features.map((feature) => (
                         <li key={feature.t}>
-                          <span className="text-[15px] font-bold text-ink">
+                          <span className="text-[13.5px] font-bold text-ink">
                             {feature.t}
                           </span>
-                          <span className="mt-1 block text-sm leading-relaxed text-ink-2">
+                          <span className="mt-1 block text-[12.5px] leading-relaxed text-ink-3">
                             {feature.d}
                           </span>
                         </li>

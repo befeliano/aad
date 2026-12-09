@@ -18,26 +18,34 @@ export function GirisKabuk() {
         <LangToggle />
         <ThemeToggle />
       </div>
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 90% 70% at 50% 0%, var(--hero-glow), transparent 62%)",
+        }}
+      />
 
       <div className="relative w-full max-w-md">
-        <div className="mb-8">
+        <div className="mb-8 flex justify-center">
           <Link href="/" aria-label={t(S.giris.anaSayfaEtiket)}>
             <Logo size={40} />
           </Link>
         </div>
 
-        <div className="rounded-md border-t-2 border-ink bg-bg-1 p-5 sm:p-8">
-          <h1 className="display-tight text-5xl text-ink">
+        <div className="rounded-2xl border border-line bg-bg-1/80 p-5 backdrop-blur-xl sm:p-8">
+          <div className="eyebrow mb-2">{t(S.giris.eyebrow)}</div>
+          <h1 className="display-tight text-3xl text-ink">
             {t(S.giris.baslik)}
           </h1>
-          <p className="mt-2 text-[15px] text-ink-2">{t(S.giris.alt)}</p>
+          <p className="mt-2 text-sm text-ink-2">{t(S.giris.alt)}</p>
 
           <Suspense>
             <LoginForm />
           </Suspense>
         </div>
 
-        <p className="mt-6 text-sm text-ink-3">
+        <p className="mt-6 text-center text-sm text-ink-3">
           <Link href="/" className="hover:text-ink">
             {t(S.giris.anaSayfa)}
           </Link>

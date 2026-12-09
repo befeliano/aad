@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useFleet } from "@/lib/content";
 import { S, useT } from "@/lib/i18n";
 import { AircraftSprite } from "./AircraftSprite";
@@ -23,70 +24,100 @@ export function FleetSectionClient({
   return (
     <section
       id="filo"
-      className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-8 sm:py-28"
+      className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28"
     >
-      <SectionHeading title={t(S.filo.baslik)} kicker={t(S.filo.kicker)} />
+      <SectionHeading
+        num="01"
+        title={t(S.filo.baslik)}
+        kicker={t(S.filo.kicker)}
+      />
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-8">
-        <div className="max-w-[62ch] space-y-4 text-[16.5px] leading-relaxed text-ink-2 lg:col-span-7">
-          <p>{t(S.filo.tanim1)}</p>
-          <p>{t(S.filo.tanim2)}</p>
-        </div>
-        <div className="lg:col-span-5 lg:pt-1">
-          <Link href="/filo" className="btn btn-ghost">
+      {/* Filoyu tanımlayan metin */}
+      <div className="mt-10 max-w-3xl rounded-2xl border border-line bg-bg-1 p-7 sm:p-8">
+          <p className="text-[15px] leading-relaxed text-ink-2">
+            {t(S.filo.tanim1)}
+          </p>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
+            {t(S.filo.tanim2)}
+          </p>
+          <Link
+            href="/filo"
+            className="group mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13px] font-semibold text-white transition-transform hover:scale-[1.03]"
+          >
             {t(S.filo.tumFilo)}
+            <ArrowRight
+              size={15}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
-        </div>
       </div>
 
-      {/* Hangar: fotoğraf, altında künye */}
-      <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Kısa künyeler */}
+      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {fleet.map((ac) => {
           const img = images[ac.slug] ?? null;
           const alt = `${ac.name} ${t(S.filo.ihaAlt)}`;
           return (
-            <li key={ac.slug}>
-              <Link href="/filo" className="group block">
-                {/* Fotoğraf animasyon katmanının dışında.
-                    Kaydırma efekti (opacity + transform) next/image
-                    katmanına eski kareyi yapıştırıyordu. */}
-                <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-bg-2">
-                  {img ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={img}
-                      src={img}
-                      alt={alt}
-                      decoding="async"
-                      className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : ac.sprite ? (
-                    <AircraftSprite box={ac.sprite} alt={alt} className="size-full" />
-                  ) : null}
-                </div>
-                <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-line pt-3">
-                  <h3 className="display-tight text-4xl text-ink group-hover:text-accent">
-                    {ac.name}
-                  </h3>
-                  {ac.codename && (
-                    <span className="tabular shrink-0 text-sm text-ink-3">
-                      {ac.codename}
-                    </span>
-                  )}
-                </div>
-                {ac.role && (
-                  <p className="mt-1 text-sm font-semibold text-ink">{ac.role}</p>
+            <Link
+              key={ac.slug}
+              href="/filo"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg-1 transition-all hover:border-line-2 hover:shadow-[var(--shadow)]"
+            >
+              {/* Fotoğraf animasyon katmanının dışında.
+                  Kaydırma efekti (opacity + transform) next/image
+                  katmanına eski kareyi yapıştırıyordu. */}
+              <div className="relative aspect-[16/10] overflow-hidden bg-bg-2">
+                {img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={img}
+                    src={img}
+                    alt={alt}
+                    decoding="async"
+                    className="absolute inset-0 size-full object-cover"
+                  />
+                ) : ac.sprite ? (
+                  <AircraftSprite box={ac.sprite} alt={alt} className="size-full" />
+                ) : (
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 62% 32%, var(--accent-soft), transparent 62%)",
+                    }}
+                  />
                 )}
+                {ac.codename && (
+                  <span
+                    className={`eyebrow absolute left-4 top-3.5 !text-[10px] ${
+                      img || ac.sprite
+                        ? "rounded-full bg-black/55 px-2.5 py-1 !text-white backdrop-blur-sm"
+                        : ""
+                    }`}
+                  >
+                    {ac.codename}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-1 flex-col p-6">
+                {ac.role && (
+                  <div className="eyebrow !text-[9.5px]">{ac.role}</div>
+                )}
+                <h3 className="display-tight mt-2 text-2xl text-ink sm:text-3xl">
+                  {ac.name}
+                </h3>
                 {ac.desc && (
-                  <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-ink-2">
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">
                     {ac.desc}
                   </p>
                 )}
-              </Link>
-            </li>
+              </div>
+            </Link>
           );
         })}
-      </ul>
+      </div>
+
     </section>
   );
 }
