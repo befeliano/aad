@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSession, canAccess } from "@/lib/auth";
+import { getSession, canAccess, hesapYonetebilir } from "@/lib/auth";
 import { PANEL_NAV } from "@/lib/panel-nav";
 import { PanelShell } from "@/components/panel/PanelShell";
 
@@ -15,11 +15,13 @@ export default async function PanelLayout({
   const nav = PANEL_NAV.map((group) => ({
     title: group.title,
     items: group.items.filter((it) =>
-      canAccess(session, {
-        allowedDepts: it.allowedDepts,
-        adminOnly: it.adminOnly,
-        exactRoles: it.exactRoles,
-      })
+      it.ozel === "hesap"
+        ? hesapYonetebilir(session)
+        : canAccess(session, {
+            allowedDepts: it.allowedDepts,
+            adminOnly: it.adminOnly,
+            exactRoles: it.exactRoles,
+          })
     ),
   })).filter((g) => g.items.length > 0);
 

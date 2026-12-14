@@ -1,5 +1,5 @@
 /* Panel navigasyon yapısı — erişim kuralları eski RBAC ile birebir */
-import { LEADERSHIP_ROLES, ROL_ATAYABILEN } from "@/lib/constants";
+import { LEADERSHIP_ROLES } from "@/lib/constants";
 
 export interface NavEntry {
   href: string;
@@ -9,6 +9,8 @@ export interface NavEntry {
   adminOnly?: boolean;
   /** Tam rol eşleşmesi — bkz. canAccess */
   exactRoles?: string[];
+  /** Rol kuralına sığmayan özel yetki; layout'ta ayrıca kontrol edilir */
+  ozel?: "hesap";
 }
 
 export interface NavGroup {
@@ -107,7 +109,8 @@ export const PANEL_NAV: NavGroup[] = [
         href: "/panel/uyeler",
         label: "Üye Yönetimi",
         icon: "Users",
-        exactRoles: [...ROL_ATAYABILEN],
+        // Rol tabanlı değil: lib/auth.ts hesapYonetebilir
+        ozel: "hesap",
       },
       {
         href: "/panel/mulakat",

@@ -1,7 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Search, Trash2, Users, ShieldCheck, UserCog, Pencil } from "lucide-react";
+import {
+  Search,
+  Trash2,
+  Users,
+  ShieldCheck,
+  UserCog,
+  Pencil,
+  Plus,
+  Loader2,
+  Shuffle,
+} from "lucide-react";
+import { uyeAdiGuncelle, uyeEkle, uyeSil } from "@/app/panel/uyeler/actions";
 import { useKaliciFiltre } from "@/lib/useKaliciFiltre";
 import { createClient } from "@/lib/supabase/client";
 import { DEPT_KEYS, DEPT_LABELS, LEADERSHIP_ROLES } from "@/lib/constants";
@@ -12,9 +23,12 @@ import type { Profile, Role } from "@/lib/types";
 import { useToast } from "@/components/ui/Toast";
 import {
   Badge,
+  Button,
   Card,
   ConfirmDialog,
   EmptyState,
+  Field,
+  Modal,
 } from "@/components/ui/Kit";
 import { PageHeader } from "@/components/panel/PageHeader";
 
@@ -28,7 +42,36 @@ const ROLES = [
   "sistem",
 ] as const;
 
-export function UyelerClient({ myId }: { myId: string }) {
+const ROL_ADI: Record<string, string> = {
+  member: "Üye",
+  captain: "Birim Kaptanı",
+  vice: "Takım Kaptan Yardımcısı",
+  admin: "Takım Kaptanı",
+  advisor: "Danışman Hoca",
+  mentor: "Danışman",
+  sistem: "Teknik Yönetici",
+};
+
+/** Okunması kolay rastgele şifre: harf + rakam + işaret, 12 karakter */
+function sifreUret(): string {
+  const harf = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ";
+  const rakam = "23456789";
+  const isaret = "!?*#";
+  const r = (k: string) => k[crypto.getRandomValues(new Uint32Array(1))[0] % k.length];
+  let s = "";
+  for (let i = 0; i < 8; i++) s += r(harf);
+  for (let i = 0; i < 3; i++) s += r(rakam);
+  return s + r(isaret);
+}
+
+export function UyelerClient({
+  myId,
+  rolAtayabilir,
+}: {
+  myId: string;
+  /** Rol ve birim atayabilir (takım kaptanı, teknik yönetici) */
+  rolAtayabilir: boolean;
+}) {
   const supabase = useMemo(() => createClient(), []);
   const { toast } = useToast();
 
@@ -36,6 +79,9 @@ export function UyelerClient({ myId }: { myId: string }) {
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useKaliciFiltre("uyeler.q", "");
   const [delTarget, setDelTarget] = useState<Profile | null>(null);
+  const [ekleAcik, setEkleAcik] = useState(false);
+  const [ekleniyor, setEkleniyor] = useState(false);
+  const [yeniSifre, setYeniSifre] = useState("");
 
   const load = useCallback(async () => {
     const { data, error } = await supabase
@@ -96,19 +142,13 @@ export function UyelerClient({ myId }: { myId: string }) {
     if (!yeni || yeni === (user.full_name || "")) return;
 
     setUsers((v) => v.map((u) => (u.id === user.id ? { ...u, full_name: yeni } : u)));
-    const { error } = await supabase
-      .from("profiles")
-      .update({ full_name: yeni })
-      .eq("id", user.id);
-    if (error) {
-      toast("İsim güncellenemedi: " + error.message, "error");
+    // Sunucuda: rol atamayan hesap yöneticileri de isim düzeltebilsin
+    const r = await uyeAdiGuncelle(user.id, yeni);
+    if (!r.ok) {
+      toast("İsim güncellenemedi: " + r.hata, "error");
       load();
       return;
     }
-    /* Görevlerde atanan kişi adı metin olarak da duruyor; kimlikle
-       bağlı görevlerde yeni adı yaz ki "Bana atananlar" süzgeci tutsun */
-    await supabase.from("tasks").update({ assignee: yeni }).eq("assignee_id", user.id);
-    logAction(supabase, "update", "profiles", user.id, { alan: "full_name" });
     toast("İsim güncellendi.");
   }
 
@@ -150,27 +190,63 @@ export function UyelerClient({ myId }: { myId: string }) {
 
   async function doDelete() {
     if (!delTarget) return;
-    const { error } = await supabase
-      .from("profiles")
-      .delete()
-      .eq("id", delTarget.id);
-    if (error) toast("Silinemedi: " + error.message, "error");
-    else {
-      logAction(supabase, "delete", "profiles", delTarget.id, {
-        name: delTarget.full_name,
-      });
-      toast("Üye profili silindi.");
-    }
+    const hedef = delTarget;
     setDelTarget(null);
+    // Profil ve giriş hesabı birlikte silinir (sunucuda, servis anahtarıyla)
+    const r = await uyeSil(hedef.id);
+    if (!r.ok) toast("Silinemedi: " + r.hata, "error");
+    else toast(`${hedef.full_name || "Üye"} silindi.`);
     load();
   }
+
+  async function ekle(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    setEkleniyor(true);
+    const r = await uyeEkle({
+      ad: String(fd.get("ad") || ""),
+      eposta: String(fd.get("eposta") || ""),
+      sifre: yeniSifre,
+      birim: String(fd.get("birim") || ""),
+      rol: String(fd.get("rol") || "member"),
+    });
+    setEkleniyor(false);
+    if (!r.ok) {
+      toast(r.hata, "error");
+      return;
+    }
+    toast("Hesap açıldı. E-posta ve şifreyi üyeye özelden iletin.");
+    setEkleAcik(false);
+    setYeniSifre("");
+    load();
+  }
+
+  /** Bu satırı silebilir miyim — sunucu da aynı kuralı uygular */
+  const silinebilir = (u: Profile) =>
+    u.id !== myId &&
+    u.role !== "sistem" &&
+    (rolAtayabilir || !(LEADERSHIP_ROLES as readonly string[]).includes(u.role));
 
   return (
     <>
       <PageHeader
         title="Üye Yönetimi"
-        desc="Takım üyelerinin rol ve departman atamaları. Yetkiler buradan belirlenir."
-      />
+        desc={
+          rolAtayabilir
+            ? "Üye hesabı açma ve silme, rol ve birim atamaları."
+            : "Üye hesabı açma ve silme. Rol ve birim atamayı takım kaptanı yapar."
+        }
+      >
+        <Button
+          onClick={() => {
+            setYeniSifre(sifreUret());
+            setEkleAcik(true);
+          }}
+        >
+          <Plus size={16} />
+          Üye Ekle
+        </Button>
+      </PageHeader>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Tile icon={<Users size={18} />} label="Toplam Üye" value={String(stats.total)} />
@@ -271,7 +347,9 @@ export function UyelerClient({ myId }: { myId: string }) {
                         <select
                           value={u.department || ""}
                           onChange={(e) => updateField(u, "department", e.target.value)}
-                          className="field !w-auto !py-1.5 !text-[13px]"
+                          disabled={!rolAtayabilir}
+                          title={rolAtayabilir ? undefined : "Birimi takım kaptanı atar"}
+                          className="field !w-auto !py-1.5 !text-[13px] disabled:opacity-55"
                           aria-label={`${u.full_name} departmanı`}
                         >
                           <option value="">— Atanmamış —</option>
@@ -284,8 +362,14 @@ export function UyelerClient({ myId }: { myId: string }) {
                         <select
                           value={u.role}
                           onChange={(e) => updateField(u, "role", e.target.value)}
-                          disabled={isMe}
-                          title={isMe ? "Kendi rolünüzü değiştiremezsiniz" : undefined}
+                          disabled={isMe || !rolAtayabilir}
+                          title={
+                            isMe
+                              ? "Kendi rolünüzü değiştiremezsiniz"
+                              : !rolAtayabilir
+                                ? "Rolü takım kaptanı atar"
+                                : undefined
+                          }
                           className="field !w-auto !py-1.5 !text-[13px] disabled:opacity-55"
                           aria-label={`${u.full_name} rolü`}
                         >
@@ -302,7 +386,7 @@ export function UyelerClient({ myId }: { myId: string }) {
                         {u.last_seen ? fmtDateTime(u.last_seen) : "—"}
                       </td>
                       <td className="px-4 py-3">
-                        {!isMe && (
+                        {silinebilir(u) && (
                           <button
                             type="button"
                             onClick={() => setDelTarget(u)}
@@ -325,17 +409,77 @@ export function UyelerClient({ myId }: { myId: string }) {
       <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-warn/30 bg-warn/8 p-4">
         <Badge tone="warn">Not</Badge>
         <p className="text-[13px] leading-relaxed text-ink-2">
-          Üye silmek yalnızca <strong>profil</strong> kaydını kaldırır; Supabase
-          Auth hesabı durur. Hesabı tamamen kapatmak için Supabase
-          Dashboard&apos;dan da silmeniz gerekir.
+          Silmek üyenin <strong>giriş hesabını da</strong> kapatır; geri alınamaz.
+          Görev, uçuş, mülakat notu gibi kayıtları silinmez, yalnızca kimin
+          oluşturduğu bilgisi boşalır.
         </p>
       </div>
+
+      <Modal open={ekleAcik} onClose={() => setEkleAcik(false)} title="Üye Ekle">
+        <form onSubmit={ekle} className="space-y-4">
+          <Field label="Ad Soyad">
+            <input name="ad" required maxLength={LIMITS.name} className="field" placeholder="örn. Ali Yılmaz" />
+          </Field>
+          <Field label="E-posta" hint="Panele bu adresle girecek. Takım düzeni: adsoyad@aad.com">
+            <input name="eposta" type="email" required maxLength={200} className="field" placeholder="aliyilmaz@aad.com" autoComplete="off" />
+          </Field>
+          <Field label="Şifre" hint="En az 8 karakter. Üyeye özelden iletin; ilk girişte Profilim'den değiştirebilir.">
+            <div className="flex gap-2">
+              <input
+                value={yeniSifre}
+                onChange={(e) => setYeniSifre(e.target.value)}
+                required
+                minLength={8}
+                maxLength={72}
+                className="field tabular"
+                autoComplete="new-password"
+                aria-label="Şifre"
+              />
+              <button
+                type="button"
+                onClick={() => setYeniSifre(sifreUret())}
+                title="Yeni rastgele şifre"
+                aria-label="Yeni rastgele şifre üret"
+                className="flex shrink-0 items-center justify-center rounded-lg border border-line px-3 text-ink-2 transition-colors hover:border-ink-3 hover:text-ink"
+              >
+                <Shuffle size={15} />
+              </button>
+            </div>
+          </Field>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Birim">
+              <select name="birim" defaultValue="" className="field">
+                <option value="">— Atanmamış —</option>
+                {DEPT_KEYS.map((k) => (
+                  <option key={k} value={k}>{DEPT_LABELS[k]}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Rol" hint={rolAtayabilir ? undefined : "Tam yetkili rolleri takım kaptanı verir"}>
+              <select name="rol" defaultValue="member" className="field">
+                {(rolAtayabilir ? ROLES : (["member", "captain"] as const)).map((r) => (
+                  <option key={r} value={r}>{ROL_ADI[r]}</option>
+                ))}
+              </select>
+            </Field>
+          </div>
+          <div className="flex justify-end gap-2.5 border-t border-line pt-4">
+            <Button type="button" variant="outline" onClick={() => setEkleAcik(false)}>
+              Vazgeç
+            </Button>
+            <Button type="submit" disabled={ekleniyor}>
+              {ekleniyor ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
+              Hesabı aç
+            </Button>
+          </div>
+        </form>
+      </Modal>
 
       <ConfirmDialog
         open={!!delTarget}
         message={`"${
           delTarget?.full_name || delTarget?.username
-        }" üyesinin profili silinecek. Auth hesabı Supabase Dashboard'dan ayrıca silinmelidir.`}
+        }" üyesinin hesabı kalıcı olarak silinecek; bu kişi artık panele giremez.`}
         onConfirm={doDelete}
         onCancel={() => setDelTarget(null)}
       />

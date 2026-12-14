@@ -1,6 +1,10 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
-import { LEADERSHIP_ROLES } from "@/lib/constants";
+import {
+  HESAP_YONETICI_EPOSTALARI,
+  LEADERSHIP_ROLES,
+  ROL_ATAYABILEN,
+} from "@/lib/constants";
 
 export interface SessionInfo {
   userId: string;
@@ -77,6 +81,26 @@ async function tazeleSonGorulme(
   if (error && process.env.NODE_ENV === "development") {
     console.warn("[son görülme] güncellenemedi:", error.message);
   }
+}
+
+/** Rol ve birim atayabilir mi (takım kaptanı, teknik yönetici) */
+export function rolAtayabilir(s: SessionInfo): boolean {
+  return (ROL_ATAYABILEN as readonly string[]).includes(s.role);
+}
+
+/**
+ * Panelden üye hesabı açıp silebilir mi — bkz. HESAP_YONETICI_EPOSTALARI.
+ * Hesap işlemleri sunucuda servis anahtarıyla yapıldığı için RLS'e
+ * dayanmaz; kural YALNIZCA burada ve app/panel/uyeler/actions.ts'te.
+ */
+export function hesapYonetebilir(s: SessionInfo): boolean {
+  return (
+    rolAtayabilir(s) ||
+    (s.role === "captain" && s.dept === "yazilim") ||
+    (HESAP_YONETICI_EPOSTALARI as readonly string[]).includes(
+      (s.email || "").toLowerCase()
+    )
+  );
 }
 
 /** Bir modüle erişim kontrolü (RLS ile birlikte ikinci katman) */
