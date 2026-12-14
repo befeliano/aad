@@ -851,7 +851,6 @@ export const BASVURU_FORMU =
 export const SPONSORS_2025: Sponsor2025[] = [
   { name: "ETİ", role: "Ana Sponsor", logo: "/images/sponsors/eti.png", tier: 1 },
   { name: "T-Motor", role: "Ürün Sponsoru", logo: "/images/sponsors/t-motor.png", tier: 2 },
-  { name: "Zaxe", role: "Ürün Sponsoru", logo: "/images/sponsors/zaxe.png", tier: 2 },
   { name: "TESA", role: "Destekçi", logo: "/images/sponsors/tesa.jpg", tier: 3 },
   { name: "Özzaim", role: "Destekçi", logo: "/images/sponsors/ozzaim.jpg", tier: 3 },
   { name: "Dekor", role: "Destekçi", logo: "/images/sponsors/dekor.webp", tier: 3 },
