@@ -6,7 +6,7 @@ import { AccessDenied } from "@/components/panel/AccessDenied";
 export const metadata = { title: "Üye Yönetimi" };
 
 /**
- * Hesap açma/silme: takım kaptanı, teknik yönetici, Yazılım birim kaptanı
+ * Hesap açma/silme: takım kaptanı, teknik yönetici, birim kaptanları
  * ve adıyla yetkilendirilenler (lib/auth.ts hesapYonetebilir).
  * Rol ve birim atama: yalnızca takım kaptanı ve teknik yönetici
  * (DB'de de: yetki-duzeltmeleri-3.sql).

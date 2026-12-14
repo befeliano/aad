@@ -134,7 +134,7 @@ export const ROL_ATAYABILEN = ["admin", "sistem"] as const;
 /**
  * Panelden HESAP açıp silebilenler (Supabase'e girmeden):
  *   - rol atayabilenler (takım kaptanı, teknik yönetici)
- *   - Yazılım birim kaptanı
+ *   - birim kaptanları
  *   - aşağıdaki kişiler (adıyla yetkilendirilen)
  * Kural tek yerde: lib/auth.ts hesapYonetebilir(). Rol atamayan biri
  * yalnızca Üye / Birim Kaptanı hesabı açabilir; tam yetkili hesap açamaz

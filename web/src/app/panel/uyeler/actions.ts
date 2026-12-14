@@ -9,7 +9,7 @@ import { DEPT_KEYS, LEADERSHIP_ROLES } from "@/lib/constants";
 
    Supabase'e girip "Add user" demeye gerek kalmasın diye. Yetki:
    lib/auth.ts hesapYonetebilir() (takım kaptanı, teknik yönetici,
-   Yazılım birim kaptanı, adıyla yetkilendirilenler).
+   birim kaptanları, adıyla yetkilendirilenler).
 
    Servis anahtarı RLS'i atladığı için TÜM kontroller burada:
    - Rol atayamayan (rolAtayabilir değil) yalnızca Üye ya da Birim Kaptanı

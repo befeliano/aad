@@ -96,7 +96,7 @@ export function rolAtayabilir(s: SessionInfo): boolean {
 export function hesapYonetebilir(s: SessionInfo): boolean {
   return (
     rolAtayabilir(s) ||
-    (s.role === "captain" && s.dept === "yazilim") ||
+    s.role === "captain" ||
     (HESAP_YONETICI_EPOSTALARI as readonly string[]).includes(
       (s.email || "").toLowerCase()
     )
