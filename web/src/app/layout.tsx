@@ -1,17 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, Inter } from "next/font/google";
+import { Barlow_Semi_Condensed, Public_Sans, Chivo_Mono } from "next/font/google";
 import { LangSync } from "@/components/ui/LangSync";
 import "./globals.css";
 
-const display = Sora({
+/* Başlık: DIN geleneğinden dar grotesk — mühendislik/tabela dili.
+   Metin: Public Sans — kurumsal, nötr.
+   Veri: Chivo Mono — yalnızca ölçülen değerler (spec, yıl, derece). */
+const display = Barlow_Semi_Condensed({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
-const sans = Inter({
+const sans = Public_Sans({
   variable: "--font-sans",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const mono = Chivo_Mono({
+  variable: "--font-mono",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -51,8 +60,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#080b12" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#111316" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -83,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="tr"
-      className={`${display.variable} ${sans.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

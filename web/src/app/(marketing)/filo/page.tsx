@@ -19,12 +19,9 @@ export default async function FiloPage() {
   );
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-24 pt-[calc(7rem+env(safe-area-inset-top))] sm:px-8 sm:pt-[calc(8rem+env(safe-area-inset-top))]">
+    <>
       <FiloBaslik />
-
-      <div className="mt-14">
-        <FiloListesi images={images} />
-      </div>
-    </section>
+      <FiloListesi images={images} />
+    </>
   );
 }

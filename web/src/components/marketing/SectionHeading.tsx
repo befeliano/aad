@@ -1,27 +1,25 @@
-import { Reveal } from "@/components/ui/Reveal";
-
+/**
+ * Bölüm başlığı: kısa kırmızı çizgi, başlık, isteğe bağlı açıklama.
+ * Numara ve üst etiket yok — başlık kendi ağırlığını taşıyor.
+ */
 export function SectionHeading({
-  num,
+  id,
   title,
-  kicker,
+  lead,
+  className = "",
 }: {
-  num: string;
+  id?: string;
   title: string;
-  kicker?: string;
+  lead?: string;
+  className?: string;
 }) {
   return (
-    <Reveal>
-      <div className="flex items-end justify-between gap-3 border-b border-line pb-6 sm:gap-6">
-        <div className="min-w-0">
-          {kicker && <div className="eyebrow mb-3">{kicker}</div>}
-          <h2 className="display-tight text-[clamp(2rem,9vw,2.5rem)] leading-tight text-ink sm:text-6xl">
-            {title}
-          </h2>
-        </div>
-        <span className="display tabular shrink-0 text-2xl text-accent sm:text-5xl">
-          {num}
-        </span>
-      </div>
-    </Reveal>
+    <div className={className}>
+      <span className="rule" aria-hidden="true" />
+      <h2 id={id} className="h2 max-w-[22ch] text-ink">
+        {title}
+      </h2>
+      {lead && <p className="lead mt-5">{lead}</p>}
+    </div>
   );
 }

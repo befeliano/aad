@@ -2,51 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  FileText,
-  Plane,
-  Shirt,
-  Megaphone,
-  Presentation,
-} from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
+import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { PageIntro } from "./PageIntro";
+import { SPONSOR_PDF } from "./Hero";
 import { ACHIEVEMENTS, TEAM, TAKIM_ISTATISTIK } from "@/lib/constants";
-import {
-  useSponsorReasons,
-  useSponsors,
-  useTeamLeads,
-} from "@/lib/content";
+import { useSponsorReasons, useSponsors, useTeamLeads } from "@/lib/content";
 import { S, useT } from "@/lib/i18n";
-
-/** Sponsor kademelerinin görünümü — 1 en büyük */
-const SPONSOR_KADEME = {
-  1: {
-    izgara: "grid-cols-1",
-    bosluk: "py-12",
-    plaka: "h-32 max-w-xl",
-    logo: "max-h-24",
-    en: 420,
-    boy: 168,
-  },
-  2: {
-    izgara: "grid-cols-1 sm:grid-cols-2",
-    bosluk: "py-10",
-    plaka: "h-24",
-    logo: "max-h-16",
-    en: 260,
-    boy: 104,
-  },
-  3: {
-    izgara: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
-    bosluk: "py-7",
-    plaka: "h-14",
-    logo: "max-h-9",
-    en: 150,
-    boy: 60,
-  },
-} as const;
 
 /** /sponsorluk sayfasının tamamı — sayfa yalnızca metadata için sunucuda kalır */
 export function SponsorlukIcerik() {
@@ -55,286 +17,218 @@ export function SponsorlukIcerik() {
   const sponsors = useSponsors();
   const leads = useTeamLeads();
 
-  /* Şampiyonluklar. `highlight` alanı artık veride hiç set edilmiyor —
-     eskiden onunla süzülüyordu ve bu şerit sessizce boş kalıyordu.
-     Birincilikler rank ile seçiliyor. */
-  const topAchievements = ACHIEVEMENTS.filter((a) => a.rank === "1");
+  /* Birincilikler rank ile seçiliyor (`highlight` alanı veride yok) */
+  const firsts = ACHIEVEMENTS.filter((a) => a.rank === "1").sort(
+    (a, b) => Number(b.year) - Number(a.year)
+  );
 
-  const reach = [
-    { num: TAKIM_ISTATISTIK.birincilik, label: t(S.sponsor.birincilik) },
-    { num: TAKIM_ISTATISTIK.derece, label: t(S.sponsor.derece) },
-    { num: TAKIM_ISTATISTIK.uye, label: t(S.sponsor.uye) },
-    { num: TAKIM_ISTATISTIK.mezun, label: t(S.sponsor.mezun) },
-    { num: TAKIM_ISTATISTIK.kurulus, label: t(S.sponsor.kurulus) },
+  const kunye = [
+    { k: t(S.sponsor.birincilik), v: TAKIM_ISTATISTIK.birincilik },
+    { k: t(S.sponsor.derece), v: TAKIM_ISTATISTIK.derece },
+    { k: t(S.sponsor.uye), v: TAKIM_ISTATISTIK.uye },
+    { k: t(S.sponsor.mezun), v: TAKIM_ISTATISTIK.mezun },
+    { k: t(S.sponsor.kurulus), v: TAKIM_ISTATISTIK.kurulus },
   ];
 
   const gorunurluk = [
-    {
-      Icon: Plane,
-      baslik: t(S.sponsor.gorunurluk1t),
-      metin: t(S.sponsor.gorunurluk1d),
-    },
-    {
-      Icon: Shirt,
-      baslik: t(S.sponsor.gorunurluk2t),
-      metin: t(S.sponsor.gorunurluk2d),
-    },
-    {
-      Icon: Megaphone,
-      baslik: t(S.sponsor.gorunurluk3t),
-      metin: t(S.sponsor.gorunurluk3d),
-    },
-    {
-      Icon: Presentation,
-      baslik: t(S.sponsor.gorunurluk4t),
-      metin: t(S.sponsor.gorunurluk4d),
-    },
+    { t: S.sponsor.gorunurluk1t, d: S.sponsor.gorunurluk1d },
+    { t: S.sponsor.gorunurluk2t, d: S.sponsor.gorunurluk2d },
+    { t: S.sponsor.gorunurluk3t, d: S.sponsor.gorunurluk3d },
+    { t: S.sponsor.gorunurluk4t, d: S.sponsor.gorunurluk4d },
   ];
+
+  const tiers = ([1, 2, 3] as const)
+    .map((tier) => sponsors.filter((s) => s.tier === tier))
+    .filter((g) => g.length > 0);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line pt-[calc(7rem+env(safe-area-inset-top))]">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 100% 80% at 50% -10%, var(--hero-glow), transparent 62%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl px-5 py-12 text-center sm:px-8 sm:py-20">
-          <Reveal>
-            <div className="eyebrow mb-5">{t(S.sponsor.eyebrow)}</div>
-            <h1 className="display-tight text-balance text-[clamp(1.85rem,8.5vw,3rem)] text-ink sm:text-7xl">
-              {t(S.sponsor.baslik1)}
-              <br />
-              <span className="text-accent">{t(S.sponsor.baslik2)}</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-2">
-              {t(S.sponsor.lead)}
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-2.5">
-              <Link
-                href="/iletisim"
-                className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow)] transition-transform hover:scale-[1.03]"
-              >
-                {t(S.sponsor.gorusmeTalep)}
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-              <a
-                href={`mailto:${TEAM.email}?subject=${encodeURIComponent(
-                  t(S.sponsor.mailKonu)
-                )}`}
-                className="rounded-full border border-line-2 px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink-3"
-              >
-                {t(S.sponsor.dosyaIste)}
-              </a>
-            </div>
-          </Reveal>
+      <PageIntro title={t(S.sponsor.eyebrow)} lead={t(S.sponsor.lead)}>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={SPONSOR_PDF} className="btn btn-primary" download>
+            {t(S.sponsor.dosyaIndir)}
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <Link href="/iletisim" className="btn btn-secondary">
+            {t(S.sponsor.gorusmeTalep)}
+          </Link>
         </div>
-      </section>
+      </PageIntro>
 
-      {/* Rakamlar */}
-      <section className="border-b border-line bg-bg-1">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-5">
-          {reach.map((r, i) => (
+      {/* Künye */}
+      <div className="wrap">
+        <dl className="grid grid-cols-2 border-y border-line sm:grid-cols-5">
+          {kunye.map((r) => (
             <div
-              key={r.label}
-              className={`bg-bg-1 px-4 py-8 text-center sm:px-5 sm:py-10 ${
-                i === reach.length - 1 ? "col-span-2 sm:col-span-1" : ""
-              }`}
+              key={r.k}
+              className="border-b border-line py-6 pr-4 sm:border-b-0 sm:border-r sm:pl-5 sm:first:pl-0 sm:last:border-r-0"
             >
-              <div className="display tabular text-4xl text-accent sm:text-6xl">
-                {r.num}
-              </div>
-              <div className="eyebrow mt-2 !text-[9px] !tracking-normal sm:!text-[9.5px] sm:!tracking-[0.14em]">
-                {r.label}
-              </div>
+              <dt className="text-[13px] text-ink-3">{r.k}</dt>
+              <dd className="data mt-1.5 text-[24px] text-ink">{r.v}</dd>
             </div>
           ))}
-        </div>
-      </section>
+        </dl>
+      </div>
 
       {/* Neden katkı */}
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <SectionHeading
-          num="01"
-          title={t(S.sponsor.nedenBaslik)}
-          kicker={t(S.sponsor.nedenKicker)}
-        />
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {reasons.map((r, i) => (
-            <Reveal key={r.t} delay={i * 70}>
-              <article className="h-full rounded-2xl border border-line bg-bg-1 p-7">
-                <span className="display tabular text-2xl text-accent">
+      <section aria-labelledby="neden-h" className="section">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-4">
+            <SectionHeading id="neden-h" title={t(S.sponsor.nedenBaslik)} lead={t(S.sponsor.nedenKicker)} />
+          </div>
+          <ol className="border-t border-line lg:col-span-7 lg:col-start-6">
+            {reasons.map((r, i) => (
+              <li
+                key={r.t}
+                className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 border-b border-line py-6"
+              >
+                <span className="data pt-0.5 text-[14px] text-ink-3">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-4 text-lg font-bold text-ink">{r.t}</h3>
-                <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-2">
-                  {r.d}
-                </p>
-              </article>
-            </Reveal>
-          ))}
+                <div>
+                  <h3 className="text-[18px] font-semibold text-ink">{r.t}</h3>
+                  <p className="mt-2 max-w-[60ch] text-[15.5px] leading-relaxed text-ink-2">
+                    {r.d}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* Görünürlük */}
-      <section className="border-t border-line bg-bg-1">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-          <SectionHeading
-            num="02"
-            title={t(S.sponsor.gorunurlukBaslik)}
-            kicker={t(S.sponsor.gorunurlukKicker)}
-          />
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {gorunurluk.map(({ Icon, baslik, metin }, i) => (
-              <Reveal key={baslik} delay={i * 70}>
-                <article className="flex h-full flex-col rounded-2xl border border-line bg-bg p-6">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                    <Icon size={19} />
-                  </span>
-                  <h3 className="mt-5 text-[15px] font-bold text-ink">
-                    {baslik}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-ink-2">
-                    {metin}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
+      <section aria-labelledby="gorunurluk-h" className="section border-t border-line bg-bg-1">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-5">
+            <SectionHeading id="gorunurluk-h" title={t(S.sponsor.gorunurlukBaslik)} />
+            <dl className="mt-10 border-t border-line">
+              {gorunurluk.map((g) => (
+                <div key={g.t[0]} className="border-b border-line py-5">
+                  <dt className="text-[17px] font-semibold text-ink">{t(g.t)}</dt>
+                  <dd className="mt-1.5 text-[15px] leading-relaxed text-ink-2">{t(g.d)}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-        </div>
-      </section>
-
-      {/* Başarı şeridi */}
-      <section className="border-t border-line bg-bg-1">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-          <div className="eyebrow mb-8 text-center">
-            {t(S.sponsor.basariSerit)}
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {topAchievements.map((a) => (
-              <div
-                key={a.year + a.title[0]}
-                className="rounded-2xl border border-accent/30 bg-[linear-gradient(135deg,var(--accent-soft),transparent_65%)] p-7 text-center"
-              >
-                <div className="display text-5xl text-accent">
-                  {t(S.sponsor.birincilik)}
-                </div>
-                <div className="mt-3 text-[15px] font-bold text-ink">
-                  {t(a.title)}
-                </div>
-                <div className="mt-1 text-[12.5px] text-ink-2">
-                  {t(a.detail)}
-                </div>
-                <div className="eyebrow mt-3 !text-[10px]">{a.year}</div>
-              </div>
-            ))}
+          <div className="photo relative aspect-[4/3] lg:col-span-6 lg:col-start-7 lg:aspect-auto">
+            <Image
+              src="/images/team/takim1.jpg"
+              alt={t(S.ekip.fotoAlt)}
+              fill
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
 
-      {/* Destekçiler */}
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <SectionHeading
-          num="03"
-          title={t(S.sponsor.destekciBaslik)}
-          kicker={t(S.sponsor.destekciKicker)}
-        />
-        {/* Kademe kademe: ana sponsor en üstte ve en büyük, destekçiler en
-            altta ve küçük. Kademe ve sıra constants.ts'teki SPONSORS_2025'te. */}
-        <div className="mt-14 space-y-4">
-          {([1, 2, 3] as const).map((tier) => {
-            const grup = sponsors.filter((s) => s.tier === tier);
-            if (grup.length === 0) return null;
-            const kademe = SPONSOR_KADEME[tier];
-            return (
+      {/* Birincilikler */}
+      <section aria-labelledby="birincilik-h" className="section">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-4">
+            <SectionHeading id="birincilik-h" title={t(S.sponsor.basariSerit)} />
+          </div>
+          <table className="w-full border-collapse text-left lg:col-span-7 lg:col-start-6">
+            <caption className="sr-only">{t(S.sponsor.basariSerit)}</caption>
+            <tbody className="border-t border-line-2">
+              {firsts.map((a) => (
+                <tr key={a.year + a.title[0]} className="border-b border-line">
+                  <td className="data w-[5rem] py-5 text-[14px] text-ink-3">{a.year}</td>
+                  <td className="py-5 pr-4 text-[17px] text-ink">{t(a.title)}</td>
+                  <td className="py-5 text-right text-[15px] font-semibold whitespace-nowrap text-accent">
+                    {t(a.detail)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Destekçiler — kademe ve sıra constants.ts'teki SPONSORS_2025'te */}
+      <section aria-labelledby="destekci-h" className="section border-t border-line">
+        <div className="wrap">
+          <SectionHeading id="destekci-h" title={t(S.sponsor.destekciBaslik)} lead={t(S.sponsor.destekciKicker)} />
+          <div className="mt-12 border-t border-line-2">
+            {tiers.map((grup) => (
               <div
-                key={tier}
-                className={`grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${kademe.izgara}`}
+                key={grup[0].tier}
+                className="grid gap-4 border-b border-line py-6 lg:grid-cols-12 lg:gap-6"
               >
-                {grup.map((s) => (
-                  <div
-                    key={s.name}
-                    className={`flex flex-col items-center justify-center gap-3 bg-bg-1 px-5 ${kademe.bosluk}`}
-                  >
-                    {s.logo ? (
-                      /* Logolar çoğunlukla koyu renkli ve saydam zeminli; karanlık
-                         temada kaybolmasınlar diye beyaz bir plakaya oturuyorlar. */
-                      <span
-                        className={`flex w-full items-center justify-center rounded-xl bg-white px-4 ${kademe.plaka}`}
-                      >
+                <p className="text-[14px] font-semibold text-ink-2 lg:col-span-3">
+                  {grup[0].role}
+                </p>
+                <ul
+                  className={`grid gap-px bg-line lg:col-span-9 ${
+                    grup[0].tier === 1
+                      ? "grid-cols-1 sm:grid-cols-2"
+                      : grup[0].tier === 2
+                        ? "grid-cols-2 sm:grid-cols-3"
+                        : "grid-cols-2 sm:grid-cols-5"
+                  }`}
+                >
+                  {grup.map((s) => (
+                    <li
+                      key={s.name}
+                      title={s.name}
+                      className={`flex items-center justify-center bg-white px-5 ${
+                        grup[0].tier === 1 ? "h-32" : grup[0].tier === 2 ? "h-24" : "h-20"
+                      }`}
+                    >
+                      {s.logo ? (
                         <Image
                           src={s.logo}
                           alt={s.name}
-                          width={kademe.en}
-                          height={kademe.boy}
-                          className={`w-auto object-contain ${kademe.logo}`}
+                          width={grup[0].tier === 1 ? 320 : 200}
+                          height={grup[0].tier === 1 ? 128 : 80}
+                          className={`w-auto object-contain ${
+                            grup[0].tier === 1 ? "max-h-20" : grup[0].tier === 2 ? "max-h-14" : "max-h-10"
+                          }`}
                         />
-                      </span>
-                    ) : (
-                      <span className="display text-xl text-ink-2">{s.name}</span>
-                    )}
-                    <span className="eyebrow !text-[9.5px]">{s.role}</span>
-                  </div>
-                ))}
+                      ) : (
+                        <span className="text-[17px] font-semibold text-[#111315]">{s.name}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* İletişim */}
-      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
-        <Reveal>
-          <div className="mt-14 rounded-2xl border border-line bg-bg-1 p-9 text-center">
-            <h2 className="display-tight text-3xl text-ink sm:text-4xl">
-              {t(S.sponsor.kapanisBaslik)}
-            </h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ink-2">
-              {t(S.sponsor.kapanisMetin)}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="/anatolia-aero-design-sponsorluk-dosyasi.pdf"
-                target="_blank"
-                rel="noopener"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
-              >
-                <FileText size={16} />
+      {/* Kapanış */}
+      <section aria-labelledby="kapanis-h" className="tone-dark section">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-6">
+            <SectionHeading id="kapanis-h" title={t(S.sponsor.kapanisBaslik)} lead={t(S.sponsor.kapanisMetin)} />
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={SPONSOR_PDF} className="btn btn-primary" download>
                 {t(S.sponsor.dosyaIndir)}
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <a
-                href={`mailto:${TEAM.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-line-2 px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-              >
+              <a href={`mailto:${TEAM.email}?subject=${encodeURIComponent(t(S.sponsor.mailKonu))}`} className="btn btn-secondary">
                 {TEAM.email}
               </a>
             </div>
-            <div className="mt-8 grid gap-3 border-t border-line pt-7 sm:grid-cols-2">
-              {leads.map((l) => (
-                <div key={l.name} className="text-center">
-                  <div className="text-sm font-bold text-ink">{l.name}</div>
-                  <div className="text-[12.5px] text-ink-3">{l.role}</div>
+          </div>
+          <dl className="border-t border-line-2 lg:col-span-4 lg:col-start-9">
+            {leads.map((l) => (
+              <div key={l.name} className="border-b border-line py-4">
+                <dt className="text-[13px] text-ink-3">{l.role}</dt>
+                <dd className="mt-1 text-[16px] font-semibold text-ink">
+                  {l.name}
                   {l.email && (
-                    <a
-                      href={`mailto:${l.email}`}
-                      className="mt-1 block break-all text-[13px] text-accent hover:underline"
-                    >
-                      {l.email}
+                    <a href={`mailto:${l.email}`} className="data mt-1 block text-[13.5px] font-normal break-all text-ink-2">
+                      <span className="link">{l.email}</span>
                     </a>
                   )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
     </>
   );

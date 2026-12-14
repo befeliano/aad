@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ---- Sırlar (asla commit edilmez) ----
 pass.txt
 .env
@@ -28,7 +27,8 @@ aadFlight/backend/sessions/
 .DS_Store
 Thumbs.db
 *.log
-=======
+.claude
+.agents
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
@@ -71,4 +71,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
->>>>>>> 177eab75b298949e10e81527379c50c68409dc2a
+
+# Tasarım skill çalışma dosyaları (Chrome profilleri, geçmiş)
+.taste-skill/

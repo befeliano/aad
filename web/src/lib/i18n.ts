@@ -95,6 +95,135 @@ export const S = {
     menu: ["Menü", "Menu"] as M,
   },
 
+  /* Ana sayfa — kurumsal yeniden tasarım */
+  ana: {
+    h1: [
+      "İHA'larımızı kendimiz tasarlıyor, üretiyor ve uçuruyoruz.",
+      "We design, build and fly our own unmanned aircraft.",
+    ] as M,
+    lead: [
+      "Eskişehir Teknik Üniversitesi'nin insansız hava aracı takımıyız. Aerodinamik tasarım, kompozit üretim, aviyonik ve otonom uçuş yazılımı takımın içinde geliştiriliyor.",
+      "We are the unmanned aerial vehicle team of Eskişehir Technical University. Aerodynamic design, composite manufacturing, avionics and autonomous flight software are all developed in-house.",
+    ] as M,
+    heroAlt: [
+      "Takım üyeleri pistte uçağı uçuşa hazırlıyor",
+      "Team members preparing the aircraft for flight on the runway",
+    ] as M,
+    filoyuIncele: ["Filoyu incele", "View the fleet"] as M,
+    sponsorOlun: ["Sponsor olun", "Become a sponsor"] as M,
+    kurulus: ["Kuruluş", "Founded"] as M,
+    aktifUye: ["Aktif üye", "Active members"] as M,
+    mezun: ["Mezun", "Alumni"] as M,
+    birim: ["Birim", "Units"] as M,
+    platform: ["Platform", "Platforms"] as M,
+    savasanIha2022: [
+      "TEKNOFEST Savaşan İHA 2022 birincisi",
+      "TEKNOFEST Fighter UAV 2022 winner",
+    ] as M,
+
+    kunyeH2: [
+      "Kuşaktan kuşağa aktarılan bir mühendislik okulu",
+      "An engineering school passed from one generation to the next",
+    ] as M,
+    kunyeMetin: [
+      "Takım 2011'de kuruldu. Her sezon deneyimli üyeler yeni gelenlere tasarımı, üretimi ve uçuşu bizzat öğretiyor. Bugün 40'tan fazla aktif üyemiz ve 250'yi aşkın mezunumuz var; mezunlarımız savunma sanayinde ve farklı sektörlerde görev alıyor.",
+      "The team was founded in 2011. Every season, experienced members teach newcomers design, manufacturing and flight first-hand. Today we have more than 40 active members and over 250 alumni, who work in the defense industry and across other sectors.",
+    ] as M,
+    kunyeAlt: [
+      "Anatolia Aero Design ekibi uçaklarıyla yarışma alanında yürüyor",
+      "The Anatolia Aero Design team walking through the competition area with their aircraft",
+    ] as M,
+
+    platformH2: ["Güncel platform", "Current platform"] as M,
+    durum: ["Durum", "Status"] as M,
+    gorev: ["Görev", "Role"] as M,
+    teknikKunye: ["Teknik künye", "Specifications"] as M,
+    tumFilo: ["Filonun tamamı", "The full fleet"] as M,
+    platformSayisi: ["platform", "platforms"] as M,
+    renderAlt: [
+      "ANZU savaşan İHA'nın CAD görüntüsü",
+      "CAD render of the ANZU fighter UAV",
+    ] as M,
+
+    gorevH2: [
+      "Savaşan İHA: tam otonom hava muharebesi",
+      "Fighter UAV: fully autonomous air combat",
+    ] as M,
+    gorevLead: [
+      "TEKNOFEST TÜBİTAK Uluslararası İHA Yarışması'nın Savaşan İHA kategorisinde 2022'de birinci olduk, 2026'da finale kaldık. Görev üç kısımdan oluşuyor.",
+      "In the Fighter UAV category of the TEKNOFEST TÜBİTAK International UAV Competition we won in 2022 and reached the final in 2026. The mission has three parts.",
+    ] as M,
+    gorev1t: ["Tam otonom uçuş", "Fully autonomous flight"] as M,
+    gorev1d: [
+      "Hava aracı kalkıştan inişe kadar bütün manevraları manuel müdahale olmadan kendi yazılımıyla yapar.",
+      "The aircraft flies every manoeuvre from take-off to landing on its own software, with no manual input.",
+    ] as M,
+    gorev2t: ["Hedef tespiti ve takibi", "Target detection and tracking"] as M,
+    gorev2d: [
+      "Rakip hava araçları görüntü işlemeyle otonom olarak tespit edilir; takip verisi anlık olarak yarışma sunucusuna gönderilir.",
+      "Opposing aircraft are detected autonomously with image processing, and tracking data is sent to the competition server in real time.",
+    ] as M,
+    gorev3t: ["Puanlı final maratonu", "Scored final marathon"] as M,
+    gorev3d: [
+      "Bir hafta süren finalde görevleri tamamlayıp en yüksek puanı toplayan takım birinci olur.",
+      "Over a week-long final, the team that completes its missions with the highest score wins.",
+    ] as M,
+    gcsAlt: [
+      "Gün batımında pistte uçuşa hazırlanan uçak",
+      "An aircraft being prepared for flight on the runway at sunset",
+    ] as M,
+    ataturkAlt: [
+      "Takım, Türk bayrağı ve üç uçakla Savaşan İHA yarışma alanında",
+      "The team with the Turkish flag and three aircraft at the Fighter UAV competition area",
+    ] as M,
+    sponsorAlt: [
+      "Sponsor logolarını taşıyan üç kırmızı yarışma uçağı",
+      "Three red competition aircraft carrying sponsor logos",
+    ] as M,
+
+    sicilH2: ["Yarışma sicili", "Competition record"] as M,
+    sicilLead: [
+      "2013'ten bu yana ulusal ve uluslararası yarışmalarda aldığımız dereceler.",
+      "Our results in national and international competitions since 2013.",
+    ] as M,
+    yil: ["Yıl", "Year"] as M,
+    yarisma: ["Yarışma", "Competition"] as M,
+    derece: ["Derece", "Result"] as M,
+    odulAlt: [
+      "Takım TEKNOFEST ödül töreninde sahnede",
+      "The team on stage at the TEKNOFEST award ceremony",
+    ] as M,
+
+    surecH2: ["Fikirden uçuşa dört aşama", "Four stages from idea to flight"] as M,
+    surecAlt1: ["DABAN uçağının CAD modeli", "CAD model of the DABAN aircraft"] as M,
+    surecAlt2: [
+      "Takım üyeleri uçağın montajını yapıyor",
+      "Team members assembling the aircraft",
+    ] as M,
+    surecAlt3: [
+      "Takım üyeleri aviyonik ve yazılım entegrasyonu üzerinde çalışıyor",
+      "Team members working on avionics and software integration",
+    ] as M,
+    surecAlt4: [
+      "Pilot ve takım üyeleri uçuşu takip ediyor",
+      "The pilot and team members following a flight",
+    ] as M,
+
+    birimH2: ["Altı birim, tek uçak", "Six units, one aircraft"] as M,
+    birimLead: [
+      "Her birim uçağın bir katmanından sorumlu; hepsi aynı sezon hedefine çalışıyor.",
+      "Each unit owns one layer of the aircraft, and all of them work towards the same season goal.",
+    ] as M,
+    danismanlar: ["Akademik danışmanlar", "Academic advisors"] as M,
+
+    sponsorH2: [
+      "Markanız uçakta, sahada ve raporlarda",
+      "Your brand on the aircraft, in the field and in the reports",
+    ] as M,
+    gorusme: ["Görüşme talep et", "Request a meeting"] as M,
+    destekciler: ["Bu sezonun destekçileri", "This season's supporters"] as M,
+  },
+
   install: {
     button: ["Uygulamayı yükle", "Install app"] as M,
     shortButton: ["Yükle", "Install"] as M,
@@ -271,7 +400,7 @@ export const S = {
 
   iletisim: {
     eyebrow: ["İletişim", "Contact"] as M,
-    baslik: ["Bizimle iletişime geçin!", "Contact us!"] as M,
+    baslik: ["İletişim ve iş birliği", "Contact and collaboration"] as M,
     lead: [
       "Sponsorluk, iş birliği ve diğer konular için bizimle iletişime geçebilirsiniz. Sponsorluk taleplerinde takım tanıtım dosyası paylaşılabilir.",
       "Contact us about sponsorship, collaboration or other enquiries. We can share the team information pack for sponsorship requests.",

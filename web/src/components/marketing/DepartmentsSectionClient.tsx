@@ -1,108 +1,117 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { TEAM } from "@/lib/constants";
 import { useAdvisors, useDepartments } from "@/lib/content";
 import { S, useT } from "@/lib/i18n";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-/** Ekip bölümünün gövdesi — fotoğraf yolları sunucudan geliyor. */
-export function DepartmentsSectionClient({ photos }: { photos: string[] }) {
+/** Her birimin yanında değişen saha/üretim fotoğrafı */
+const PHOTOS: Record<string, string> = {
+  yazilim: "/images/gallery/02-gcs.jpeg",
+  tasarim: "/images/fleet/anzu.png",
+  yapisal: "/images/gallery/02-shadows.jpeg",
+  aviyonik: "/images/gallery/11-cadir-calisma.jpg",
+  kompozit: "/images/fleet/tardis.jpeg",
+  sponsorluk: "/images/gallery/06-yarisma-ekip.jpg",
+};
+
+/**
+ * Birimler: dizin listesi. Her satır adını ve görevini her zaman
+ * gösterir; satırın üzerine gelince (veya odaklanınca) yandaki
+ * kadrajda o birimin fotoğrafı açılır.
+ */
+export function DepartmentsSectionClient() {
   const t = useT();
   const departments = useDepartments();
   const advisors = useAdvisors();
+  const [active, setActive] = useState(departments[0]?.key ?? "");
 
   return (
-    <section id="departmanlar" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
-      <SectionHeading
-        num="03"
-        title={t(S.ekip.baslik)}
-        kicker={t(S.ekip.kicker)}
-      />
+    <section
+      id="departmanlar"
+      aria-labelledby="departmanlar-h"
+      className="tile bg-bg-1"
+    >
+      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-6">
+          <SectionHeading id="departmanlar-h" title={t(S.ana.birimH2)} />
 
-      {/* Takım profili */}
-      <Reveal>
-        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
-          {[
-            { n: TEAM.memberCount, l: t(S.ekip.aktifUye) },
-            { n: TEAM.branchCount, l: t(S.ekip.brans) },
-            { n: TEAM.alumniCount, l: t(S.ekip.mezun) },
-            { n: TEAM.founded, l: t(S.ekip.kurulus) },
-          ].map((s) => (
-            <div key={s.l} className="bg-bg-1 px-5 py-7 text-center">
-              <div className="display tabular text-3xl text-accent">{s.n}</div>
-              <div className="eyebrow mt-1.5 !text-[9.5px]">{s.l}</div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-center text-[13px] text-ink-3">
-          {t(S.ekip.mezunNot)}
-        </p>
-      </Reveal>
-
-      {/* Ekip fotoğrafları — public/images/team/takim1.jpg, takim2.jpg … */}
-      {photos.length > 0 && (
-        <Reveal>
-          <div
-            className={`mt-6 grid gap-4 ${
-              photos.length === 1 ? "" : "sm:grid-cols-2"
-            }`}
-          >
-            {photos.slice(0, 2).map((src, i) => (
-              <div
-                key={src}
-                className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-bg-2"
-              >
-                <Image
-                  src={src}
-                  alt={`${t(S.ekip.fotoAlt)} ${i + 1}`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      )}
-
-      <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-        {departments.map((d, i) => (
-          <Reveal key={d.key} delay={(i % 3) * 70}>
-            <article className="group flex h-full flex-col bg-bg p-7 transition-colors hover:bg-bg-1">
-              <div className="flex items-start justify-end">
-                {/* İngilizcede ad zaten İngilizce; etiket boş bırakılıyor */}
-                {d.short && (
-                  <span lang="en" className="eyebrow !text-[9.5px]">
-                    {d.short}
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-6 text-xl font-bold text-ink">{d.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">{d.desc}</p>
-              <p className="mt-4 border-t border-line pt-4 text-[13px] leading-relaxed text-ink-3">
-                {d.detail}
-              </p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* Danışmanlar */}
-      <Reveal>
-        <div className="mt-10 rounded-2xl border border-line bg-bg-1 p-7">
-          <div className="eyebrow mb-4">{t(S.ekip.danismanlar)}</div>
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {advisors.map((a) => (
-              <li key={a.name}>
-                <div className="text-sm font-bold text-ink">{a.name}</div>
-                <div className="mt-0.5 text-[12.5px] text-ink-3">{a.role}</div>
-              </li>
-            ))}
+          <ul className="mt-8 border-t border-line">
+            {departments.map((d) => {
+              const on = d.key === active;
+              return (
+                <li
+                  key={d.key}
+                  onMouseEnter={() => setActive(d.key)}
+                  className="grid grid-cols-[minmax(0,1fr)_1.5rem] gap-x-4 border-b border-line py-3.5"
+                >
+                  <div>
+                    <h3
+                      className={`text-[18px] font-semibold transition-colors ${
+                        on ? "text-ink" : "text-ink-2"
+                      }`}
+                    >
+                      {d.name}
+                    </h3>
+                    <p className="mt-1 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
+                      {d.desc}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={`mt-3 h-[2px] w-6 transition-colors ${
+                      on ? "bg-accent" : "bg-transparent"
+                    }`}
+                  />
+                </li>
+              );
+            })}
           </ul>
         </div>
-      </Reveal>
+
+        <div className="lg:col-span-6 lg:col-start-7">
+          {/* Kadraj: etkin birimin fotoğrafı */}
+          <div className="relative aspect-[16/10] overflow-hidden bg-bg-2 lg:aspect-[4/3]">
+            {departments.map((d) =>
+              PHOTOS[d.key] ? (
+                <div
+                  key={d.key}
+                  aria-hidden={d.key !== active}
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    d.key === active ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <Image
+                    src={PHOTOS[d.key]}
+                    alt={d.name}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null
+            )}
+          </div>
+
+          <div className="mt-8">
+            <p className="text-[14px] font-semibold text-ink-2">
+              {t(S.ana.danismanlar)}
+            </p>
+            <ul className="mt-3 border-t border-line">
+              {advisors.map((a) => (
+                <li
+                  key={a.name}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-line py-2.5 text-[15px]"
+                >
+                  <span className="text-ink">{a.name}</span>
+                  <span className="text-right text-ink-3">{a.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
